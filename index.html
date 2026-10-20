@@ -273,6 +273,37 @@
 
         <div class="project-list">
           <article class="project-card">
+            <h3 data-i18n="project_5_title">Customer Purchase Prediction — E-commerce ML System</h3>
+            <p data-i18n="project_5_text">
+              An end-to-end machine learning system that analyzes e-commerce user-session events, such as product clicks, cart activity, and orders, to estimate purchase intent. The project combines data preparation, exploratory data analysis, feature engineering, model training and evaluation, and integration of the trained model into an API-connected Streamlit interface.
+            </p>
+            <br>
+            <h2 data-i18n="project_5_title">Key Contributions</h2>
+            <p data-i18n="project_5_text">
+              <li>Data Preparation & Feature Engineering: Analyzed the OTTO Recommender Systems Dataset and created a manageable subset. Performed exploratory data analysis and transformed raw event data into session-level features suitable for machine learning.</li>
+                <li>Model Development & Evaluation: Investigated data leakage risks, improved the separation of target information and data transformations, and compared candidate models. Selected a model based on validation results and analyzed feature importance, confusion matrices, and individual predictions.</li>
+                <li>ML Pipeline Architecture: Refactored a large training script into modular components for configuration, data processing, model training, evaluation, and model artifact management, improving readability, testability, and maintainability.</li>
+                <li>Experiment Tracking: Improved model logging to capture trained models, hyperparameters, evaluation metrics, and timestamps, making experiments more traceable and model comparisons more systematic.</li>
+                <li>Frontend & Backend Integration: Restructured the Streamlit frontend into dedicated modules and connected it to the actual backend API. Replaced hardcoded model information with real predictions and metadata from the running system.</li>
+                <li>Testing & Quality Assurance: Developed configuration, model-flow, and API integration tests to verify model loading, prediction behavior, output formatting, and communication between system components. Integrated testing into the CI/CD workflow.</li>
+                <li>Prediction Explanations: Implemented an explanation layer that presents risk levels, summaries, and observable session signals alongside predictions. Designed the output to help users interpret model results without presenting correlations as proven causes of customer behavior.m</li>
+                <li>Docker & CI/CD: Worked on Docker-based deployment and GitHub Actions to support consistent development environments, reproducible execution, automated testing, and more reliable integration.</li>
+            </p>
+            <br>
+            <h2 data-i18n="project_5_title">Technical Focus</h2>
+            <p data-i18n="project_5_text">Python • pandas • NumPy • scikit-learn • Jupyter Notebook • Streamlit • ML</p>
+            <p>Pipeline Design • Feature Engineering • Model Evaluation • API Integration</p>
+            <p>Model Testing • Docker • GitHub Actions • CI/CD</p>
+            <a
+              href="https://github.com/arbazshah52/E-commerce-ML"
+              class="more-details"
+              data-i18n="project_link"
+              target="_blank"
+              >GitHub</a
+            >
+          </article>
+
+          <article class="project-card">
             <h3 data-i18n="project_5_title">Filmvisarna AB — Real-Time Cinema Booking System</h3>
             <p data-i18n="project_5_text">
               A fullstack cinema booking application built with React, TypeScript, C#, .NET Minimal API and SQL Server.
