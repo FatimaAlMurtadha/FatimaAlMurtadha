@@ -1,0 +1,31 @@
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.skills__items li {
+  padding-block: 8px;
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.skills__items li:first-child {
+  padding-block-start: 0;
+}
+
+.skills__items li:last-child {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
+@media (max-width: 1024px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -482,3 +482,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Vite / Node build output
+dist/
+*.tsbuildinfo

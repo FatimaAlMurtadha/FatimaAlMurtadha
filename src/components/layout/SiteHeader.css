@@ -1,0 +1,149 @@
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem 5%;
+  border-block-end: 1px solid var(--color-divider);
+  background: var(--color-header-bg);
+  transition: background-color 0.25s ease;
+}
+
+/* ---------- Brand ------------------------------------------------------- */
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text-brand);
+  text-decoration: none;
+}
+
+.site-header__brand:hover {
+  color: var(--color-link-hover);
+}
+
+.site-header__brand-mark {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.site-header__brand-dot {
+  fill: var(--color-accent);
+}
+
+/* ---------- Navigation and controls ------------------------------------- */
+
+.site-header__end,
+.site-header__controls {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.site-header__end {
+  gap: 1.5rem;
+}
+
+.site-header__controls {
+  gap: 0.5rem;
+}
+
+.site-header__nav-list {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-header__nav-list a {
+  position: relative;
+  padding-block-end: 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--color-nav-text);
+  text-decoration: none;
+}
+
+/* Indicator bar grows from the centre (symmetric, so no RTL override needed). */
+.site-header__nav-list a::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 50%;
+  height: 2px;
+  background: var(--color-nav-indicator);
+  transition: inset-inline 0.3s ease;
+}
+
+.site-header__nav-list a:hover {
+  color: var(--color-nav-text-hover);
+}
+
+.site-header__nav-list a[aria-current] {
+  color: var(--color-nav-text-active);
+}
+
+.site-header__nav-list a:hover::before,
+.site-header__nav-list a[aria-current]::before {
+  inset-inline: 0;
+}
+
+/* ---------- Responsive -------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .site-header__nav-list {
+    gap: 1.1rem;
+  }
+
+  .site-header__nav-list a {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-header__nav {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    gap: 0.5rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .site-header__brand {
+    gap: 0.5rem;
+    font-size: 1.45rem;
+  }
+
+  .site-header__brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .site-header__controls {
+    gap: 0.375rem;
+  }
+}
+
+/* Very narrow screens (and 400% zoom): keep every control reachable by
+   hiding the brand text visually; the link keeps it as its accessible name. */
+@media (max-width: 400px) {
+  .site-header__brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

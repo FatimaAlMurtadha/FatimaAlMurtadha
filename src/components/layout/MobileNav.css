@@ -1,0 +1,146 @@
+/* ---------- Trigger (menu button) --------------------------------------- */
+
+.mobile-nav__trigger {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mobile-nav__trigger {
+    display: inline-flex;
+  }
+}
+
+/* Three-line icon drawn with one element and two pseudo-elements. */
+.mobile-nav__hamburger,
+.mobile-nav__hamburger::before,
+.mobile-nav__hamburger::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.mobile-nav__hamburger {
+  position: relative;
+}
+
+.mobile-nav__hamburger::before,
+.mobile-nav__hamburger::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.mobile-nav__hamburger::before {
+  top: -6px;
+}
+
+.mobile-nav__hamburger::after {
+  top: 6px;
+}
+
+/* ---------- Dialog (Base UI: data-open / data-starting-style / data-ending-style) */
+
+.mobile-nav__backdrop {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+  background: var(--color-overlay);
+  transition: opacity 0.3s ease;
+}
+
+/* iOS Safari: together with `body { position: relative }` (base.css) this lets
+   the backdrop also cover the area behind the browser toolbars (Base UI docs). */
+@supports (-webkit-touch-callout: none) {
+  .mobile-nav__backdrop {
+    position: absolute;
+  }
+}
+
+.mobile-nav__backdrop[data-starting-style],
+.mobile-nav__backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.mobile-nav__panel {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 100%);
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-inline-start: 1px solid var(--color-divider);
+  background: var(--color-drawer-bg);
+  box-shadow: var(--shadow-card-hover);
+  transition: transform 0.3s ease-out;
+}
+
+/* Slide in from the inline-end edge (right in LTR, left in RTL). */
+.mobile-nav__panel[data-starting-style],
+.mobile-nav__panel[data-ending-style] {
+  transform: translateX(100%);
+}
+
+[dir="rtl"] .mobile-nav__panel[data-starting-style],
+[dir="rtl"] .mobile-nav__panel[data-ending-style] {
+  transform: translateX(-100%);
+}
+
+.mobile-nav__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 2.5rem;
+}
+
+.mobile-nav__title {
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: var(--text-transform-label);
+  color: var(--color-label-secondary);
+}
+
+.mobile-nav__list li {
+  margin-block-end: 1.25rem;
+}
+
+.mobile-nav__list a {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    padding 0.2s ease;
+}
+
+.mobile-nav__list a:hover,
+.mobile-nav__list a[aria-current] {
+  padding-inline-start: 0.6rem;
+  color: var(--color-nav-text-active);
+}
+
+.mobile-nav__footer {
+  margin-block-start: auto;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.mobile-nav__footer p {
+  margin-block-end: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .mobile-nav__panel {
+    padding: 1.25rem 1.5rem;
+  }
+}

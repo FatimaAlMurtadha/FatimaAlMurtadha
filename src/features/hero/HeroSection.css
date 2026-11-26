@@ -1,0 +1,118 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  padding: calc(var(--header-offset) + 54px) 10% 80px;
+}
+
+.hero__content {
+  max-width: 54%;
+}
+
+.hero__name {
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hero__role {
+  margin-block-start: 10px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+  color: var(--color-text-brand);
+}
+
+/* Plum eyebrow label. */
+.hero__subtitle {
+  margin-block-start: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: var(--text-transform-label);
+  color: var(--color-label-secondary);
+}
+
+.hero__tagline {
+  margin-block-start: 22px;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* Dusty Rose rule — decorative. */
+.hero__quote {
+  margin-block-start: 16px;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--color-ornament);
+  font-style: var(--font-style-emphasis);
+  color: var(--color-text-muted);
+}
+
+.hero__cta {
+  margin-block-start: 28px;
+}
+
+.hero__social {
+  margin-block-start: 26px;
+}
+
+.hero__portrait {
+  max-width: 40%;
+  text-align: center;
+}
+
+/* Offset Dusty Rose frame toward the inline-end side — decorative. */
+.hero__portrait-image {
+  border: 1px solid var(--color-card-border);
+  border-radius: 12px;
+  box-shadow: 14px 14px 0 0 var(--color-ornament);
+}
+
+[dir="rtl"] .hero__portrait-image {
+  box-shadow: -14px 14px 0 0 var(--color-ornament);
+}
+
+.hero__portrait-caption {
+  margin-block-start: 24px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: var(--font-style-emphasis);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    padding: calc(var(--header-offset) + 34px) 6% 64px;
+    text-align: center;
+  }
+
+  .hero__content,
+  .hero__portrait {
+    max-width: 100%;
+  }
+
+  .hero__quote {
+    text-align: start;
+  }
+
+  .hero__social {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-inline: 1rem;
+  }
+
+  .hero__portrait-image {
+    box-shadow: 10px 10px 0 0 var(--color-ornament);
+  }
+
+  [dir="rtl"] .hero__portrait-image {
+    box-shadow: -10px 10px 0 0 var(--color-ornament);
+  }
+}

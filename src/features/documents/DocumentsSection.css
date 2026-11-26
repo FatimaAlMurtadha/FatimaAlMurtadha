@@ -1,0 +1,40 @@
+.documents__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.documents__group + .documents__group {
+  margin-block-start: 18px;
+}
+
+.documents__group-title {
+  margin-block-end: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.documents__files li {
+  margin-block-end: 8px;
+}
+
+.documents__files a {
+  font-weight: 500;
+}
+
+/* File type badge, e.g. "PDF". */
+.documents__format {
+  padding: 1px 6px;
+  border: 1px solid var(--color-divider);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .documents__grid {
+    grid-template-columns: 1fr;
+  }
+}

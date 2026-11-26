@@ -1,0 +1,59 @@
+.projects__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* "Key Contributions" / "Technical Focus" — small Plum labels. */
+.project-card__subheading {
+  margin-block: 20px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: var(--text-transform-label);
+  color: var(--color-label-secondary);
+}
+
+.project-card__contributions {
+  padding-inline-start: 1.2rem;
+  list-style: disc;
+}
+
+.project-card__contributions li {
+  margin-block-end: 6px;
+}
+
+.project-card__contributions li::marker {
+  color: var(--color-card-accent-secondary);
+}
+
+/* Inline list separated by middle dots, as in the original design. */
+.project-card__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0;
+}
+
+.project-card__technologies li:not(:last-child)::after {
+  /* Empty alternative text: screen readers skip the decorative separator. */
+  content: "•" / "";
+  margin-inline: 0.45rem;
+  color: var(--color-ornament);
+}
+
+.project-card__link {
+  display: inline-block;
+  margin-block-start: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .projects__list {
+    grid-template-columns: 1fr;
+  }
+}

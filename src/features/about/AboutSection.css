@@ -1,0 +1,25 @@
+.about__layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+  gap: 40px;
+}
+
+.about__text p {
+  margin-block-end: 20px;
+  font-size: 1.05rem;
+}
+
+/* Burgundy is reserved for small, selective emphasis like this note title. */
+.about__note-title {
+  margin-block-end: 10px;
+  font-size: 1.3rem;
+  font-style: var(--font-style-emphasis);
+  color: var(--color-label-accent);
+}
+
+@media (max-width: 900px) {
+  .about__layout {
+    grid-template-columns: 1fr;
+  }
+}

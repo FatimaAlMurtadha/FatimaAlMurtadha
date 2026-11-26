@@ -1,0 +1,15 @@
+.site-footer {
+  margin-block-start: 40px;
+  padding: 28px 20px;
+  border-block-start: 1px solid var(--color-divider);
+  background: var(--color-surface-alt);
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.site-footer__name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-text-brand);
+}

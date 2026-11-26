@@ -1,0 +1,37 @@
+.language-switcher {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.language-switcher__option {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Base UI Toggle sets data-pressed on the selected language. */
+.language-switcher__option[data-pressed] {
+  border-color: var(--color-selected-border);
+  background: var(--color-selected-bg);
+  color: var(--color-selected-text);
+}
+
+.language-switcher__option[data-pressed]:hover {
+  background: var(--color-selected-bg-hover);
+  color: var(--color-selected-text);
+}
+
+@media (max-width: 480px) {
+  .language-switcher {
+    gap: 0.25rem;
+  }
+
+  .language-switcher__option {
+    min-width: 38px;
+    padding: 0 6px;
+  }
+}

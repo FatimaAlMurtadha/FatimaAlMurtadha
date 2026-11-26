@@ -1,0 +1,12 @@
+/* Show the icon of the theme you would switch TO (Base UI sets data-pressed when dark). */
+.theme-toggle__icon--sun {
+  display: none;
+}
+
+.theme-toggle[data-pressed] .theme-toggle__icon--sun {
+  display: inline-block;
+}
+
+.theme-toggle[data-pressed] .theme-toggle__icon--moon {
+  display: none;
+}

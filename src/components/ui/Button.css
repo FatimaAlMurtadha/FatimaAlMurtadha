@@ -1,0 +1,43 @@
+/* Link-styled-as-button variants (the site's actions are all navigation). */
+
+.button {
+  display: inline-block;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Primary action — Vert Sapin. */
+.button--primary {
+  padding: 12px 26px;
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+
+.button--primary:hover {
+  background: var(--color-button-primary-bg-hover);
+  color: var(--color-button-primary-text);
+  transform: translateY(-1px);
+}
+
+.button--primary:active {
+  transform: none;
+}
+
+/* Restrained secondary action — Burgundy outline, fills on hover. */
+.button--accent-outline {
+  padding: 8px 16px;
+  border: 1px solid var(--color-button-accent-border);
+  background: transparent;
+  color: var(--color-button-accent-text);
+  font-size: 0.95rem;
+}
+
+.button--accent-outline:hover {
+  background: var(--color-button-accent-bg-hover);
+  color: var(--color-button-accent-text-hover);
+}

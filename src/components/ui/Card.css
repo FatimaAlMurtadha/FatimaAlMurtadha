@@ -1,0 +1,36 @@
+.card {
+  padding: 26px;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card-bg);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.card--tone-muted {
+  background: var(--color-card-bg-alt);
+  box-shadow: none;
+}
+
+/* Inline-start edge: flips automatically in RTL. */
+.card--accent-primary {
+  border-inline-start: 4px solid var(--color-card-accent-primary);
+}
+
+.card--accent-secondary {
+  border-inline-start: 4px solid var(--color-card-accent-secondary);
+}
+
+.card--accent-decorative {
+  border-inline-start: 4px solid var(--color-card-accent-decorative);
+}
+
+/* Shared card heading style (Sapin). */
+.card__title {
+  margin-block-end: 12px;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-text-brand);
+}

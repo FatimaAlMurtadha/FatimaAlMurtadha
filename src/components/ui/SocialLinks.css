@@ -1,0 +1,28 @@
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.social-links__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: var(--color-link);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.social-links__link:hover {
+  border-color: var(--color-control-border-hover);
+  background: var(--color-control-bg-hover);
+  color: var(--color-link-hover);
+}
