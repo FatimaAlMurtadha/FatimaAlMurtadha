@@ -3,6 +3,7 @@ import { type MouseEvent, useRef, useState } from "react";
 import type { SectionId } from "../../app/sections";
 import { EMAIL_ADDRESS } from "../../content/profile";
 import { useMessages } from "../../i18n/useLanguage";
+import { createMailtoUrl } from "../../lib/mailto";
 import { SectionNavList } from "./SectionNavList";
 import "../ui/ControlButton.css";
 import "./MobileNav.css";
@@ -83,7 +84,7 @@ export function MobileNav({ activeSection }: { activeSection: SectionId | null }
           </nav>
           <div className="mobile-nav__footer">
             <p>{messages.header.menuFooterText}</p>
-            <a href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</a>
+            <a href={createMailtoUrl(EMAIL_ADDRESS)}>{EMAIL_ADDRESS}</a>
           </div>
         </Dialog.Popup>
       </Dialog.Portal>

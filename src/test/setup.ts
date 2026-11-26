@@ -3,12 +3,18 @@ import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach } from "vitest";
 import { installMatchMediaMock, resetSystemColorScheme } from "./systemColorScheme";
 
-installMatchMediaMock();
+// Backend tests (server/) run in the Node environment, without a DOM.
+const hasDom = typeof window !== "undefined";
 
-// jsdom does not implement scrolling.
-Element.prototype.scrollIntoView = () => {};
+if (hasDom) {
+  installMatchMediaMock();
+  // jsdom does not implement scrolling.
+  Element.prototype.scrollIntoView = () => {};
+  Element.prototype.scrollTo = () => {};
+}
 
 beforeEach(() => {
+  if (!hasDom) return;
   window.localStorage.clear();
   resetSystemColorScheme();
   document.documentElement.removeAttribute("data-theme");
@@ -17,5 +23,5 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  cleanup();
+  if (hasDom) cleanup();
 });

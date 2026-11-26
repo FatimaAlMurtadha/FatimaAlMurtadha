@@ -67,6 +67,13 @@ non-text UI (1.4.11). Rows marked "—" are informational
 | Focus | Focus ring vs. card | `--color-focus-ring` #176B4B | `--color-card-bg` #FBF8F8 | 6.14:1 | 3:1 | Pass |  |
 | Focus | Focus ring vs. alt surface | `--color-focus-ring` #176B4B | `--color-surface-alt` #EAE1E4 | 5.06:1 | 3:1 | Pass |  |
 | Focus | Focus ring vs. primary button (offset gap) | `--color-focus-ring` #176B4B | `--color-button-primary-bg` #176B4B | 1.00:1 | — | Info | Ring is drawn with a 3px offset, so it sits on the page colour, not the button. |
+| Assistant | Visitor message | `--color-chat-visitor-text` #FFFFFF | `--color-chat-visitor-bg` #176B4B | 6.48:1 | 4.5:1 | Pass |  |
+| Assistant | Assistant message | `--color-chat-assistant-text` #29232A | `--color-chat-assistant-bg` #EAE1E4 | 11.98:1 | 4.5:1 | Pass |  |
+| Assistant | Muted text in panel | `--color-text-muted` #625760 | `--color-chat-panel-bg` #FBF8F8 | 6.52:1 | 4.5:1 | Pass |  |
+| Assistant | Link in assistant message | `--color-link` #176B4B | `--color-chat-assistant-bg` #EAE1E4 | 5.06:1 | 4.5:1 | Pass |  |
+| Assistant | Launcher vs. page | `--color-button-primary-bg` #176B4B | `--color-background` #F3EEEC | 5.63:1 | 3:1 | Pass |  |
+| Assistant | Launcher icon | `--color-button-primary-text` #FFFFFF | `--color-button-primary-bg` #176B4B | 6.48:1 | 3:1 | Pass |  |
+| Assistant | Panel edge vs. page | `--color-card-border` #D9CED1 | `--color-background` #F3EEEC | 1.33:1 | — | Info | Decorative: the panel is also separated by its shadow and fill. |
 | Status | Success text | `--color-success` #176B4B | `--color-status-bg` #FBF8F8 | 6.14:1 | 4.5:1 | Pass |  |
 | Status | Warning text | `--color-warning` #85540F | `--color-status-bg` #FBF8F8 | 6.08:1 | 4.5:1 | Pass |  |
 | Status | Error text | `--color-error` #A3342E | `--color-status-bg` #FBF8F8 | 6.44:1 | 4.5:1 | Pass |  |
@@ -133,6 +140,13 @@ non-text UI (1.4.11). Rows marked "—" are informational
 | Focus | Focus ring vs. card | `--color-focus-ring` #D59AAA | `--color-card-bg` #342F35 | 5.63:1 | 3:1 | Pass |  |
 | Focus | Focus ring vs. alt surface | `--color-focus-ring` #D59AAA | `--color-surface-alt` #3D363E | 5.03:1 | 3:1 | Pass |  |
 | Focus | Focus ring vs. primary button (offset gap) | `--color-focus-ring` #D59AAA | `--color-button-primary-bg` #8FC6A6 | 1.20:1 | — | Info | Ring is drawn with a 3px offset, so it sits on the page colour, not the button. |
+| Assistant | Visitor message | `--color-chat-visitor-text` #28262A | `--color-chat-visitor-bg` #8FC6A6 | 7.71:1 | 4.5:1 | Pass |  |
+| Assistant | Assistant message | `--color-chat-assistant-text` #F3ECEF | `--color-chat-assistant-bg` #3D363E | 10.06:1 | 4.5:1 | Pass |  |
+| Assistant | Muted text in panel | `--color-text-muted` #C3B7BE | `--color-chat-panel-bg` #342F35 | 6.76:1 | 4.5:1 | Pass |  |
+| Assistant | Link in assistant message | `--color-link` #8FC6A6 | `--color-chat-assistant-bg` #3D363E | 6.01:1 | 4.5:1 | Pass |  |
+| Assistant | Launcher vs. page | `--color-button-primary-bg` #8FC6A6 | `--color-background` #28262A | 7.71:1 | 3:1 | Pass |  |
+| Assistant | Launcher icon | `--color-button-primary-text` #28262A | `--color-button-primary-bg` #8FC6A6 | 7.71:1 | 3:1 | Pass |  |
+| Assistant | Panel edge vs. page | `--color-card-border` #51464F | `--color-background` #28262A | 1.67:1 | — | Info | Decorative: the panel is also separated by its shadow and fill. |
 | Status | Success text | `--color-success` #8FC6A6 | `--color-status-bg` #342F35 | 6.73:1 | 4.5:1 | Pass |  |
 | Status | Warning text | `--color-warning` #E0B872 | `--color-status-bg` #342F35 | 7.03:1 | 4.5:1 | Pass |  |
 | Status | Error text | `--color-error` #F0A39C | `--color-status-bg` #342F35 | 6.50:1 | 4.5:1 | Pass |  |

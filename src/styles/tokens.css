@@ -99,13 +99,11 @@
   --color-selected-text: var(--color-button-text);
   --color-selected-border: var(--color-primary);
 
-  /* Reserved: no control is disabled yet (Base UI sets data-disabled when one is). */
   /* Disabled state (exempt from WCAG contrast, but kept legible) */
   --color-disabled-bg: var(--color-surface-alt);
   --color-disabled-text: var(--color-text-secondary);
   --color-disabled-border: var(--color-border);
 
-  /* Reserved for future forms (e.g. a contact form); contrast-checked already. */
   /* Form inputs */
   --color-input-bg: var(--color-surface);
   --color-input-text: var(--color-text-primary);
@@ -123,6 +121,14 @@
   --shadow-card: 0 1px 2px rgba(41, 35, 42, 0.04), 0 6px 18px rgba(41, 35, 42, 0.06);
   --shadow-card-hover: 0 2px 4px rgba(41, 35, 42, 0.06), 0 12px 28px rgba(41, 35, 42, 0.1);
 
+  /* AI assistant chat */
+  --color-chat-panel-bg: var(--color-surface);
+  --color-chat-visitor-bg: var(--color-primary);
+  --color-chat-visitor-text: var(--color-button-text);
+  --color-chat-assistant-bg: var(--color-surface-alt);
+  --color-chat-assistant-text: var(--color-text-primary);
+  --shadow-floating: 0 8px 24px rgba(41, 35, 42, 0.16), 0 2px 6px rgba(41, 35, 42, 0.08);
+
   /* Dividers, rules, decoration */
   --color-divider: var(--color-border);
   --color-rule-secondary: var(--color-secondary);
@@ -135,7 +141,6 @@
   --color-selection-bg: var(--color-decorative);
   --color-selection-text: var(--color-text-primary);
 
-  /* Reserved for future status messages; contrast-checked already. */
   /* Status (no competing accents: muted, palette-adjacent hues) */
   --color-success: var(--color-primary);
   --color-warning: #85540f;
@@ -191,6 +196,7 @@
   --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.3);
 
   --color-overlay: rgba(0, 0, 0, 0.55);
+  --shadow-floating: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 /* ---- 3. Typography & shape (theme-independent) ------------------------ */

@@ -1,0 +1,17 @@
+# Cloudflare Worker for the AI assistant API (see docs/ASSISTANT.md).
+# Deploy:  npx wrangler@4.160.1 deploy
+# Secret:  npx wrangler@4.160.1 secret put ANTHROPIC_API_KEY   (never put keys in this file)
+name = "portfolio-assistant"
+main = "server/worker.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Sites allowed to call the API (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://fatimaalmurtadha.github.io"
+AI_PROVIDER = "anthropic"
+AI_MODEL = "claude-opus-5-5"
+AI_EFFORT = "low"
+AI_MAX_TOKENS = "4096"
+RATE_LIMIT_REQUESTS = "20"
+RATE_LIMIT_WINDOW_MINUTES = "10"

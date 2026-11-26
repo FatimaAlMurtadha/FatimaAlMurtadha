@@ -3,6 +3,7 @@ import { Card } from "../../components/ui/Card";
 import { SocialLinks } from "../../components/ui/SocialLinks";
 import { EMAIL_ADDRESS } from "../../content/profile";
 import { useMessages } from "../../i18n/useLanguage";
+import { createMailtoUrl } from "../../lib/mailto";
 import "./ContactSection.css";
 
 export function ContactSection() {
@@ -18,7 +19,7 @@ export function ContactSection() {
           </p>
           <p>
             <span className="contact__label">{contact.emailLabel}</span>{" "}
-            <a href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</a>
+            <a href={createMailtoUrl(EMAIL_ADDRESS)}>{EMAIL_ADDRESS}</a>
           </p>
         </Card>
 

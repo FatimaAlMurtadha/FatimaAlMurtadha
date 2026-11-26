@@ -1,0 +1,477 @@
+/* ==========================================================================
+   AI assistant — launcher, chat panel, messages, composer.
+   Base UI Dialog states: data-starting-style / data-ending-style.
+   ========================================================================== */
+
+/* ---------- Launcher ---------------------------------------------------- */
+
+.assistant-launcher {
+  position: fixed;
+  inset-block-end: 24px;
+  inset-inline-end: 24px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+  box-shadow: var(--shadow-floating);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.assistant-launcher:hover {
+  background: var(--color-button-primary-bg-hover);
+  transform: translateY(-2px);
+}
+
+.assistant-launcher__icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- Panel ------------------------------------------------------- */
+
+.assistant-panel {
+  position: fixed;
+  inset-block-end: 96px;
+  inset-inline-end: 24px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  /* Space above the launcher, kept clear of the fixed header. */
+  --assistant-max-height: calc(100dvh - var(--header-offset) - 112px);
+
+  width: min(400px, calc(100vw - 32px));
+  height: min(620px, var(--assistant-max-height));
+  overflow: hidden;
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  background: var(--color-chat-panel-bg);
+  box-shadow: var(--shadow-floating);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    width 0.25s ease,
+    height 0.25s ease;
+}
+
+[dir="rtl"] .assistant-panel {
+  transform-origin: bottom left;
+}
+
+.assistant-panel--expanded {
+  width: min(760px, calc(100vw - 48px));
+  height: var(--assistant-max-height);
+}
+
+.assistant-panel[data-starting-style],
+.assistant-panel[data-ending-style] {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+}
+
+.assistant-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.assistant-panel__avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+
+.assistant-panel__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.assistant-panel__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-brand);
+}
+
+.assistant-panel__subtitle {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.assistant-panel__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.assistant-panel__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.assistant-panel__action:hover {
+  background: var(--color-control-bg-hover);
+  color: var(--color-control-text-hover);
+}
+
+.assistant-panel__action[aria-pressed="true"] {
+  border-color: var(--color-control-border);
+  color: var(--color-text-primary);
+}
+
+.assistant-panel__disclaimer {
+  padding: 0 16px 10px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ---------- Messages ---------------------------------------------------- */
+
+.assistant-messages {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.assistant-messages__scroller {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  scroll-behavior: smooth;
+}
+
+.assistant-messages__log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block-start: 12px;
+}
+
+.assistant-message {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant-message--assistant {
+  align-self: flex-start;
+  border-end-start-radius: 4px;
+  background: var(--color-chat-assistant-bg);
+  color: var(--color-chat-assistant-text);
+}
+
+.assistant-message--user {
+  align-self: flex-end;
+  margin-inline-start: auto;
+  border-end-end-radius: 4px;
+  background: var(--color-chat-visitor-bg);
+  color: var(--color-chat-visitor-text);
+}
+
+.assistant-message__note {
+  margin-block-start: 6px;
+  font-size: 0.85rem;
+  font-style: var(--font-style-emphasis);
+}
+
+.assistant-suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+.assistant-suggestions__button {
+  padding: 8px 12px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 999px;
+  background: var(--color-control-bg);
+  color: var(--color-control-text);
+  font-size: 0.9rem;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.assistant-suggestions__button:hover {
+  border-color: var(--color-control-border-hover);
+  background: var(--color-control-bg-hover);
+  color: var(--color-control-text-hover);
+}
+
+.assistant-messages__jump {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-start: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 999px;
+  background: var(--color-control-bg);
+  color: var(--color-control-text);
+  font-size: 0.8rem;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+[dir="rtl"] .assistant-messages__jump {
+  transform: translateX(50%);
+}
+
+/* Typing indicator */
+.assistant-typing {
+  display: inline-flex;
+  gap: 5px;
+  margin-block-start: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--color-chat-assistant-bg);
+}
+
+.assistant-typing__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  animation: assistant-typing 1.2s ease-in-out infinite;
+}
+
+.assistant-typing__dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.assistant-typing__dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes assistant-typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* The global reduced-motion rule shortens animations; an endless 0.01ms
+   loop would flicker, so the dots stand still instead. */
+@media (prefers-reduced-motion: reduce) {
+  .assistant-typing__dot {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+.assistant-error {
+  margin-block-start: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-divider);
+  border-inline-start: 4px solid var(--color-error);
+  border-radius: 10px;
+  background: var(--color-status-bg);
+  color: var(--color-text-primary);
+}
+
+.assistant-error__retry {
+  margin-block-start: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-control-bg);
+  color: var(--color-control-text);
+  cursor: pointer;
+}
+
+.assistant-error__retry:hover {
+  border-color: var(--color-control-border-hover);
+  color: var(--color-control-text-hover);
+}
+
+/* ---------- Email draft ------------------------------------------------- */
+
+.assistant-draft {
+  margin-block-start: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-card-border);
+  border-radius: 10px;
+  background: var(--color-chat-panel-bg);
+  color: var(--color-text-primary);
+  white-space: normal;
+}
+
+.assistant-draft__title {
+  margin-block-end: 8px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: var(--text-transform-label);
+  color: var(--color-label-secondary);
+}
+
+.assistant-draft__fields dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.assistant-draft__fields dd {
+  margin-block-end: 8px;
+}
+
+.assistant-draft__body {
+  max-height: 180px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.assistant-draft__action {
+  margin-block-start: 4px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.assistant-draft__note {
+  margin-block-start: 8px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Composer ---------------------------------------------------- */
+
+.assistant-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 16px 8px;
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.assistant-composer__input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 160px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 12px;
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  font: inherit;
+  line-height: 1.4;
+  resize: none;
+  /* Grows with its content where supported; otherwise scrolls. */
+  field-sizing: content;
+}
+
+.assistant-composer__input::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+.assistant-composer__input:focus-visible {
+  border-color: var(--color-input-border-focus);
+  outline-offset: 1px;
+}
+
+.assistant-composer__counter {
+  align-self: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.assistant-composer__send {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.assistant-composer__send:hover:not(:disabled) {
+  background: var(--color-button-primary-bg-hover);
+}
+
+.assistant-composer__send:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+/* The paper plane points "forward": flip it for right-to-left text. */
+[dir="rtl"] .assistant-composer__send i {
+  transform: scaleX(-1);
+}
+
+/* ---------- Small screens: full-screen sheet ---------------------------- */
+
+@media (max-width: 600px) {
+  .assistant-launcher {
+    inset-block-end: 16px;
+    inset-inline-end: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .assistant-panel,
+  .assistant-panel--expanded {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Already full screen. */
+  .assistant-panel__expand {
+    display: none;
+  }
+}
