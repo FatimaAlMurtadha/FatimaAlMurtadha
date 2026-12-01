@@ -100,6 +100,9 @@ export function createWorkersAiProvider(options: WorkersAiProviderOptions): Assi
             ...request.messages,
           ],
           max_completion_tokens: options.maxTokens,
+          // The default (1) favours varied word choice; factual Q&A in Swedish
+          // and Arabic stays more accurate with less randomness.
+          temperature: 0.3,
           tools: [
             {
               type: "function",
