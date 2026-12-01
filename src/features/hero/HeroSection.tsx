@@ -1,5 +1,5 @@
+import portraitUrl from "../../assets/portrait.jpg";
 import { SocialLinks } from "../../components/ui/SocialLinks";
-import { PORTRAIT_URL } from "../../content/profile";
 import { useMessages } from "../../i18n/useLanguage";
 import "../../components/ui/Button.css";
 import "./HeroSection.css";
@@ -32,7 +32,7 @@ export function HeroSection() {
       <figure className="hero__portrait">
         <img
           className="hero__portrait-image"
-          src={PORTRAIT_URL}
+          src={portraitUrl}
           alt={hero.portraitAlt}
           width={PORTRAIT_WIDTH}
           height={PORTRAIT_HEIGHT}

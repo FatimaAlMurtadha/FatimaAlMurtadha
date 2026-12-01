@@ -10,6 +10,10 @@ interface CareerEntryDefinition {
 
 export const CAREER_ENTRIES = [
   {
+    id: "studentlitteratur-intern",
+    link: { url: "https://www.studentlitteratur.se", label: "Studentlitteratur AB" },
+  },
+  {
     id: "nbi-student",
     link: {
       url: "https://www.nbi-handelsakademin.se/program/mjukvaruutvecklare-inriktning-ai/",

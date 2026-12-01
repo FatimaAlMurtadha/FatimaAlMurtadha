@@ -486,3 +486,11 @@ $RECYCLE.BIN/
 # Vite / Node build output
 dist/
 *.tsbuildinfo
+
+# Local environment files (may contain API keys) — .env.example is committed
+.env.*
+!.env.example
+.dev.vars
+
+# Cloudflare Wrangler local state
+.wrangler/

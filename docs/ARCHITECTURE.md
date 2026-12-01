@@ -12,9 +12,12 @@ Requires Node 22.18+ (see `.nvmrc`; tooling scripts run TypeScript directly) and
 
 ```bash
 yarn install
-yarn dev               # http://localhost:5173/FatimaAlMurtadha/
+yarn dev               # http://localhost:5173/
 yarn verify            # lint + typecheck + tests + contrast check + production build
 yarn preview           # serve the production build locally
+
+# Reproduce the GitHub Pages build exactly (served under /FatimaAlMurtadha/):
+BASE_PATH=/FatimaAlMurtadha/ yarn build && BASE_PATH=/FatimaAlMurtadha/ yarn preview
 ```
 
 | Script                          | Purpose                                                                                      |
@@ -32,7 +35,7 @@ yarn preview           # serve the production build locally
 | ------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | UI            | React 19, function components + hooks                                           |                                                                                                                    |
 | Language      | TypeScript, strict (+ `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) |                                                                                                                    |
-| Build         | Vite                                                                            | `base: "/FatimaAlMurtadha/"` for GitHub Pages                                                                      |
+| Build         | Vite                                                                            | Base path comes from `BASE_PATH` (set by the deploy workflow)                                                      |
 | UI primitives | Base UI (`@base-ui/react`)                                                      | Dialog (mobile menu), Toggle, ToggleGroup, DirectionProvider                                                       |
 | State         | React context + hooks                                                           | Only two pieces of global state: language and theme                                                                |
 | Styling       | Plain CSS + custom properties                                                   | Tokens in `src/styles/tokens.css`; component CSS next to components                                                |
@@ -66,6 +69,7 @@ src/
 ├── lib/                    preferenceStorage (safe localStorage), publicAssetUrl (base-path URLs)
 ├── styles/                 tokens.css (design tokens), base.css (reset, typography, focus), global.css
 └── test/                   Test setup, matchMedia stand-in, renderApp helper
+server/                     AI assistant backend (Cloudflare Worker + local dev adapter) — see docs/ASSISTANT.md
 tools/contrast-check.ts     Reads tokens.css and verifies WCAG ratios
 ```
 
@@ -110,9 +114,12 @@ lock is released.
 
 ### Assets and base path
 
-Vite prefixes built assets with `/FatimaAlMurtadha/`. Files in `public/` are referenced through
-`publicAssetUrl()` (adds the base path and URL-encodes names with spaces/“å”). The portrait is
-imported from `src/assets/` so it is fingerprinted and a missing file fails the build.
+The URL path the site is served from is deployment configuration: `vite.config.ts` reads it from
+the `BASE_PATH` environment variable (default `/`), and the GitHub Pages workflow sets
+`/<repository-name>/`. Nothing in `src/` hard-codes it — code uses `import.meta.env.BASE_URL`.
+Files in `public/` are referenced through `publicAssetUrl()` (adds the base path and URL-encodes
+names with spaces/“å”). The portrait is imported from `src/assets/` by the hero component, so it is
+fingerprinted and a missing file fails the build.
 
 ## How to…
 
@@ -153,6 +160,50 @@ every push and pull request, and deploys `main` to GitHub Pages.
 **One-time setting:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 (Before this refactor Pages served the repository root directly; that no longer works, because
 the root `index.html` is now Vite's source entry, not a built page.)
+
+The output in `dist/` is a plain static site with no host-specific behaviour, so it can move:
+
+- **Custom domain on GitHub Pages:** add `public/CNAME` containing the domain and set
+  `BASE_PATH: /` in the workflow.
+- **Another static host** (Netlify, Cloudflare Pages, Vercel, …): build command `yarn build`,
+  output directory `dist`, `BASE_PATH` unset (or the sub-path, if any).
+- **Multiple routes later** (articles, courses): hosts need a fallback to `index.html` for deep
+  links. GitHub Pages has none, so either use a host with rewrites or add a `404.html` fallback.
+
+## Future extensions (designed for, not built)
+
+The site is meant to grow into a publishing and learning platform. These are the intended
+extension points, so that growth does not require a rewrite.
+
+### Content stays plain data
+
+`src/content/` and `src/i18n/locales/` contain framework-free TypeScript only (no React, no image
+or CSS imports — enforced by `contentBoundary.test.ts`). The same typed data can therefore feed a
+build-time search index, a sitemap, or a server-side AI assistant without going through React.
+
+### AI assistant (built)
+
+Implemented — see [ASSISTANT.md](ASSISTANT.md) for setup, deployment, costs and internals. In short:
+the chat UI (`src/features/assistant/`) talks to a backend (`server/`, deployed as a Cloudflare
+Worker) through a small typed contract; the backend talks to the AI model (by default Cloudflare Workers AI through a keyless binding)
+through the `AssistantProvider` interface, so the provider can change without touching the UI.
+**Never put API keys in `VITE_*` variables** — Vite inlines those into the public bundle.
+
+### Articles / blog
+
+- Add routing first (TanStack Router, per the agreed stack) — the first real need for it.
+- Store articles as files, one per language, e.g. `src/content/articles/<slug>/<lang>.mdx`, with
+  typed front matter: `title`, `summary`, `publishedAt`, `updatedAt`, `category`, `tags`,
+  `language`. A typed `ArticleMeta` interface keeps listings and metadata checkable.
+- MDX support can be added with the official MDX plugin (`@mdx-js/rollup`, which works in Vite); no CMS or database is needed
+  until editing outside the repository becomes a requirement.
+
+### Learning platform
+
+Courses, modules and lessons can follow the same typed-content pattern (`src/content/courses/`).
+Student accounts, progress, quizzes and certificates require authentication and storage, i.e. a
+backend and a host other than GitHub Pages. They should be added as their own features with their
+own service interfaces, leaving the portfolio sections untouched.
 
 ## Accessibility notes
 

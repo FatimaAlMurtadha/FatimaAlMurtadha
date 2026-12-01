@@ -18,9 +18,13 @@
     "test:watch": "vitest",
     "check:contrast": "node tools/contrast-check.ts",
     "report:contrast": "node tools/contrast-check.ts --write",
-    "verify": "yarn lint && yarn typecheck && yarn test && yarn check:contrast && vite build"
+    "verify": "yarn lint && yarn typecheck && yarn test && yarn check:contrast && vite build",
+    "assistant:mock": "AI_PROVIDER=mock vite",
+    "worker:dev": "npx --yes wrangler@4.160.1 dev",
+    "worker:deploy": "npx --yes wrangler@4.160.1 deploy"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
     "@base-ui/react": "1.9.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

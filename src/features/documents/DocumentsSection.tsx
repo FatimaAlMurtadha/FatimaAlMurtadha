@@ -9,6 +9,7 @@ import {
 } from "../../content/documents";
 import { EMAIL_ADDRESS } from "../../content/profile";
 import { useMessages } from "../../i18n/useLanguage";
+import { createMailtoUrl } from "../../lib/mailto";
 import { publicAssetUrl } from "../../lib/publicAssetUrl";
 import "../../components/ui/Button.css";
 import "./DocumentsSection.css";
@@ -43,7 +44,6 @@ function DocumentCardView({ card }: { card: DocumentCard }) {
 
 function DocumentGroupView({ group }: { group: DocumentGroup }) {
   const { documents } = useMessages();
-  const subject = encodeURIComponent(documents.requestEmailSubject);
 
   return (
     <div className="documents__group">
@@ -53,7 +53,7 @@ function DocumentGroupView({ group }: { group: DocumentGroup }) {
       ) : (
         <a
           className="button button--accent-outline"
-          href={`mailto:${EMAIL_ADDRESS}?subject=${subject}`}
+          href={createMailtoUrl(EMAIL_ADDRESS, { subject: documents.requestEmailSubject })}
         >
           {documents.requestButton}
         </a>

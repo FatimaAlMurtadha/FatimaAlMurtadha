@@ -168,6 +168,19 @@ export const en: Messages = {
   career: {
     title: "Career Journey",
     entries: {
+      "studentlitteratur-intern": {
+        period: "2026",
+        role: "Software Development Intern (LIA)",
+        description:
+          "LIA internship at Studentlitteratur AB in Lund, contributing to the company's web applications across frontend and backend.",
+        highlights: [
+          "Developed and improved existing web applications with React, TypeScript and CSS.",
+          "Worked on the Go backend, making changes to APIs and data flows.",
+          "Worked with accessibility, regression testing and user experience.",
+          "Collaborated in a Scrum team using Git, Docker and code reviews.",
+          "Initiated a technical pre-study for a standalone Design Playground for the company's design system.",
+        ],
+      },
       "nbi-student": {
         period: "2025 – Present",
         role: "Software Developer Student (AI Specialization)",
@@ -237,5 +250,50 @@ export const en: Messages = {
   },
   footer: {
     copyrightName: "Fatima Al-Murtadha",
+  },
+  assistant: {
+    launcherLabel: "Ask the AI assistant",
+    title: "AI assistant",
+    subtitle: "Questions about Fatima's skills, projects and experience",
+    welcome:
+      "Hi! I'm an AI assistant. Ask me anything about Fatima's background, skills or projects — or ask me to help you write her an email.",
+    suggestions: [
+      "What are Fatima's strongest skills?",
+      "Which projects show her AI and machine learning work?",
+      "I'd like to contact Fatima about a job opportunity.",
+    ],
+    inputLabel: "Your question",
+    inputPlaceholder: "Ask a question…",
+    inputHint: "Press Enter to send, Shift+Enter for a new line.",
+    send: "Send",
+    expand: "Larger chat window",
+    close: "Close the assistant",
+    newConversation: "Start a new conversation",
+    jumpToLatest: "Jump to the latest message",
+    typing: "The assistant is writing…",
+    visitorLabel: "You:",
+    assistantLabel: "Assistant:",
+    truncated: "The answer was cut short — ask me to continue.",
+    disclaimer: "AI answers can contain mistakes. Please confirm important details with Fatima.",
+    retry: "Try again",
+    errors: {
+      invalid_request: "That message couldn't be sent. Please shorten it and try again.",
+      forbidden_origin: "The assistant isn't available on this website.",
+      rate_limited: "Lots of questions right now. Please wait a minute and try again.",
+      not_configured: "The assistant isn't available yet. You can email Fatima instead.",
+      unavailable: "The assistant is temporarily unavailable. Please try again shortly.",
+      refused: "I can't help with that. Try asking about Fatima's work instead.",
+      internal: "Something went wrong. Please try again.",
+      network: "Couldn't reach the assistant. Check your connection and try again.",
+    },
+    emailDraft: {
+      title: "Email draft",
+      intro: "Here's a draft you can review.",
+      to: "To",
+      subject: "Subject",
+      message: "Message",
+      openEmailApp: "Open in my email app",
+      note: "Nothing is sent until you send it from your own email app.",
+    },
   },
 };

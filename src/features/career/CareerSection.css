@@ -54,6 +54,20 @@
   color: var(--color-text-muted);
 }
 
+.timeline__highlights {
+  margin-block-start: 10px;
+  padding-inline-start: 1.2rem;
+  list-style: disc;
+}
+
+.timeline__highlights li {
+  margin-block-end: 4px;
+}
+
+.timeline__highlights li::marker {
+  color: var(--color-card-accent-secondary);
+}
+
 .timeline__link {
   display: inline-block;
   margin-block-start: 10px;

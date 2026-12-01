@@ -18,6 +18,13 @@ export function CareerSection() {
               <p className="timeline__period">{text.period}</p>
               <h3 className="timeline__role">{text.role}</h3>
               <p className="timeline__description">{text.description}</p>
+              {text.highlights !== undefined && (
+                <ul className="timeline__highlights">
+                  {text.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              )}
               {"link" in entry && (
                 <ExternalLink href={entry.link.url} className="timeline__link">
                   {entry.link.label}

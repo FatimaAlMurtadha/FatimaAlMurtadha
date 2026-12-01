@@ -1,4 +1,9 @@
-import portraitUrl from "../assets/portrait.jpg";
+/**
+ * Profile facts. Content modules are plain, framework-free data: no React and
+ * no bundler-only imports (images, CSS), so they can also be read by tooling
+ * or a future server-side assistant. Presentation assets stay in components.
+ */
+import { createMailtoUrl } from "../lib/mailto";
 
 export type SocialLinkId = "email" | "linkedin" | "github";
 
@@ -12,12 +17,10 @@ export interface SocialLink {
 
 export const EMAIL_ADDRESS = "sukaina77150@gmail.com";
 
-export const PORTRAIT_URL = portraitUrl;
-
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   {
     id: "email",
-    href: `mailto:${EMAIL_ADDRESS}`,
+    href: createMailtoUrl(EMAIL_ADDRESS),
     iconClassName: "fa-solid fa-envelope",
     opensInNewTab: false,
   },

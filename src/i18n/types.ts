@@ -4,6 +4,7 @@ import type { DocumentCardId, DocumentFileId, DocumentGroupId } from "../content
 import type { SocialLinkId } from "../content/profile";
 import type { ProjectId } from "../content/projects";
 import type { SkillGroupId } from "../content/skills";
+import type { AssistantClientErrorCode } from "../features/assistant/contract";
 
 export interface ProjectText {
   title: string;
@@ -21,6 +22,8 @@ export interface CareerEntryText {
   period: string;
   role: string;
   description: string;
+  /** Optional bullet points: responsibilities and achievements. */
+  highlights?: readonly string[];
 }
 
 /**
@@ -105,5 +108,38 @@ export interface Messages {
   };
   footer: {
     copyrightName: string;
+  };
+  assistant: {
+    launcherLabel: string;
+    title: string;
+    subtitle: string;
+    welcome: string;
+    /** Starter questions shown before the first message. */
+    suggestions: readonly string[];
+    inputLabel: string;
+    inputPlaceholder: string;
+    inputHint: string;
+    send: string;
+    expand: string;
+    close: string;
+    newConversation: string;
+    jumpToLatest: string;
+    typing: string;
+    /** Visually hidden speaker labels for screen readers. */
+    visitorLabel: string;
+    assistantLabel: string;
+    truncated: string;
+    disclaimer: string;
+    retry: string;
+    errors: Record<AssistantClientErrorCode, string>;
+    emailDraft: {
+      title: string;
+      intro: string;
+      to: string;
+      subject: string;
+      message: string;
+      openEmailApp: string;
+      note: string;
+    };
   };
 }

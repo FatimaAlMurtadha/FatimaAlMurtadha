@@ -1,6 +1,7 @@
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { AboutSection } from "../features/about/AboutSection";
+import { AssistantWidget } from "../features/assistant/AssistantWidget";
 import { CareerSection } from "../features/career/CareerSection";
 import { ContactSection } from "../features/contact/ContactSection";
 import { DocumentsSection } from "../features/documents/DocumentsSection";
@@ -25,6 +26,8 @@ export function App() {
         <ContactSection />
       </main>
       <SiteFooter />
+      {/* Floating; hidden when no assistant backend is configured. */}
+      <AssistantWidget />
     </>
   );
 }
