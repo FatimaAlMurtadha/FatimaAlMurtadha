@@ -167,6 +167,19 @@ export const sv: Messages = {
   career: {
     title: "Arbetslivserfarenhet",
     entries: {
+      "studentlitteratur-intern": {
+        period: "2026",
+        role: "LIA‑praktikant, mjukvaruutveckling",
+        description:
+          "LIA‑praktik på Studentlitteratur AB i Lund med arbete i företagets webbapplikationer, både frontend och backend.",
+        highlights: [
+          "Vidareutvecklade och förbättrade befintliga webbapplikationer med React, TypeScript och CSS.",
+          "Arbetade med backend i Go genom ändringar i API:er och dataflöden.",
+          "Arbetade med tillgänglighet, regressionstester och användarupplevelse.",
+          "Samarbetade i ett Scrum‑team med Git, Docker och kodgranskningar.",
+          "Tog initiativ till en teknisk förstudie av en fristående Design Playground för företagets designsystem.",
+        ],
+      },
       "nbi-student": {
         period: "2025 – Nuvarande",
         role: "Mjukvaruutvecklare (AI‑inriktning), student",

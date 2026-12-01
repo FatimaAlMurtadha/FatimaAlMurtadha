@@ -32,7 +32,11 @@ function portfolioFacts(): string {
   const career = CAREER_ENTRIES.map((entry) => {
     const text = en.career.entries[entry.id];
     const link = "link" in entry ? ` (${entry.link.url})` : "";
-    return `- ${text.period}: ${text.role}. ${text.description}${link}`;
+    const highlights =
+      text.highlights === undefined
+        ? ""
+        : `\n${text.highlights.map((highlight) => `  - ${highlight}`).join("\n")}`;
+    return `- ${text.period}: ${text.role}. ${text.description}${link}${highlights}`;
   }).join("\n");
 
   const skills = SKILL_GROUP_IDS.map((id) => {

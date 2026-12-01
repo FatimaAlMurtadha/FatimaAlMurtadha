@@ -22,6 +22,8 @@ export interface CareerEntryText {
   period: string;
   role: string;
   description: string;
+  /** Optional bullet points: responsibilities and achievements. */
+  highlights?: readonly string[];
 }
 
 /**

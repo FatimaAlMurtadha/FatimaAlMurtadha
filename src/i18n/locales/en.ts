@@ -168,6 +168,19 @@ export const en: Messages = {
   career: {
     title: "Career Journey",
     entries: {
+      "studentlitteratur-intern": {
+        period: "2026",
+        role: "Software Development Intern (LIA)",
+        description:
+          "LIA internship at Studentlitteratur AB in Lund, contributing to the company's web applications across frontend and backend.",
+        highlights: [
+          "Developed and improved existing web applications with React, TypeScript and CSS.",
+          "Worked on the Go backend, making changes to APIs and data flows.",
+          "Worked with accessibility, regression testing and user experience.",
+          "Collaborated in a Scrum team using Git, Docker and code reviews.",
+          "Initiated a technical pre-study for a standalone Design Playground for the company's design system.",
+        ],
+      },
       "nbi-student": {
         period: "2025 – Present",
         role: "Software Developer Student (AI Specialization)",
