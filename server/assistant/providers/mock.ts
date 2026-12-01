@@ -20,7 +20,7 @@ export function createMockProvider(): AssistantProvider {
         };
       }
       return {
-        text: `(mock) You asked: “${question}”. Connect a real provider by setting AI_PROVIDER=anthropic and ANTHROPIC_API_KEY.`,
+        text: `(mock) You asked: “${question}”. This is mock mode: connect a real provider as described in docs/ASSISTANT.md.`,
         truncated: false,
       };
     },

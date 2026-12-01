@@ -10,7 +10,7 @@ import {
 } from "../../src/features/assistant/contract";
 import { type AssistantConfig, type AssistantEnv, readAssistantConfig } from "./config";
 import { buildRequestContext, buildSystemPrompt } from "./knowledge";
-import { createProvider as defaultCreateProvider } from "./providers";
+import { type AssistantServices, createProvider as defaultCreateProvider } from "./providers";
 import { ProviderError, type ProviderErrorKind } from "./providers/types";
 import { createRateLimiter } from "./rateLimit";
 
@@ -23,7 +23,11 @@ interface HandlerOptions {
   logError?: (message: string, error?: unknown) => void;
 }
 
-export type AssistantHandler = (request: Request, env: AssistantEnv) => Promise<Response>;
+export type AssistantHandler = (
+  request: Request,
+  env: AssistantEnv,
+  services?: AssistantServices,
+) => Promise<Response>;
 
 /** Provider failure → visitor-facing error code and HTTP status. */
 const PROVIDER_ERRORS: Record<ProviderErrorKind, { code: AssistantErrorCode; status: number }> = {
@@ -42,7 +46,7 @@ export function createAssistantHandler(options: HandlerOptions = {}): AssistantH
   // Created on first use, then shared by all requests this instance serves.
   let rateLimiter: ReturnType<typeof createRateLimiter> | undefined;
 
-  return async function handleAssistantRequest(request, env) {
+  return async function handleAssistantRequest(request, env, services = {}) {
     let config: AssistantConfig;
     try {
       config = readAssistantConfig(env);
@@ -112,7 +116,7 @@ export function createAssistantHandler(options: HandlerOptions = {}): AssistantH
       );
     }
 
-    const provider = createProvider(config);
+    const provider = createProvider(config, services);
     if (provider === null) {
       return respond(503, { status: "error", error: "not_configured" });
     }

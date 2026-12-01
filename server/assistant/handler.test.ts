@@ -180,3 +180,30 @@ describe("assistant handler", () => {
     expect(body.emailDraft.body).toContain("I want to contact her");
   });
 });
+
+describe("assistant handler with Workers AI", () => {
+  it("answers through the Worker's AI binding, with no key configured", async () => {
+    const run = vi.fn(async () => ({
+      choices: [
+        { message: { role: "assistant", content: "She is a developer." }, finish_reason: "stop" },
+      ],
+    }));
+    const handle = createAssistantHandler();
+
+    const response = await handle(
+      chatRequest(QUESTION),
+      { ALLOWED_ORIGINS: SITE },
+      { workersAi: { run } },
+    );
+
+    expect(await response.json()).toEqual({ status: "ok", reply: "She is a developer." });
+    expect(run).toHaveBeenCalledWith("@cf/zai-org/glm-4.7-flash", expect.any(Object));
+  });
+
+  it("reports 'not configured' without a binding or REST credentials", async () => {
+    const response = await createAssistantHandler()(chatRequest(QUESTION), {
+      ALLOWED_ORIGINS: SITE,
+    });
+    expect(await response.json()).toEqual({ status: "error", error: "not_configured" });
+  });
+});

@@ -185,7 +185,7 @@ build-time search index, a sitemap, or a server-side AI assistant without going 
 
 Implemented — see [ASSISTANT.md](ASSISTANT.md) for setup, deployment, costs and internals. In short:
 the chat UI (`src/features/assistant/`) talks to a backend (`server/`, deployed as a Cloudflare
-Worker) through a small typed contract; the backend holds the API key and talks to the AI provider
+Worker) through a small typed contract; the backend talks to the AI model (by default Cloudflare Workers AI through a keyless binding)
 through the `AssistantProvider` interface, so the provider can change without touching the UI.
 **Never put API keys in `VITE_*` variables** — Vite inlines those into the public bundle.
 
