@@ -3,7 +3,7 @@
  *
  * In the deployed Worker it uses the `AI` binding from wrangler.toml, so no
  * API key exists at all. For `yarn dev` (outside Cloudflare) it can use the
- * Workers AI REST API with CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN from
+ * Workers AI REST API with WORKERS_AI_ACCOUNT_ID + WORKERS_AI_API_TOKEN from
  * .env.local instead.
  */
 import {

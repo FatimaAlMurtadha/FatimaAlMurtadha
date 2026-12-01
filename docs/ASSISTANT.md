@@ -53,8 +53,8 @@ Cloudflare's REST API with a token that stays in `.env.local` (git-ignored, neve
 cp .env.example .env.local      # git-ignored
 # in .env.local:
 #   AI_PROVIDER=workers-ai
-#   CLOUDFLARE_ACCOUNT_ID=<your account id>
-#   CLOUDFLARE_API_TOKEN=<the token>
+#   WORKERS_AI_ACCOUNT_ID=<your account id>
+#   WORKERS_AI_API_TOKEN=<the token>
 yarn dev                        # http://localhost:5173 → chat button bottom right
 ```
 
@@ -107,7 +107,7 @@ Claude is paid per use: set a monthly spend limit in the Anthropic Console. Loca
 | `AI_MODEL`                                          | `@cf/zai-org/glm-4.7-flash` (Workers AI), `claude-opus-5-5` (Claude) | Model id for the chosen provider.                              |
 | `AI_MAX_TOKENS`                                     | `1024` (Workers AI), `4096` (Claude)                                 | Hard cap on each answer's length (and usage).                  |
 | `AI_EFFORT`                                         | `low`                                                                | Claude only: reasoning effort `low` / `medium` / `high`.       |
-| `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN`    | —                                                                    | Local development with Workers AI only (`.env.local`).         |
+| `WORKERS_AI_ACCOUNT_ID` / `WORKERS_AI_API_TOKEN`    | —                                                                    | Local development with Workers AI only (`.env.local`).         |
 | `ANTHROPIC_API_KEY`                                 | —                                                                    | **Secret**, Claude only.                                       |
 | `ALLOWED_ORIGINS`                                   | GitHub Pages origin                                                  | Sites allowed to call the API.                                 |
 | `RATE_LIMIT_REQUESTS` / `RATE_LIMIT_WINDOW_MINUTES` | `20` / `10`                                                          | Per-visitor limit.                                             |

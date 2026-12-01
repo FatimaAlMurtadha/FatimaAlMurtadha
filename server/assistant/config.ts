@@ -7,8 +7,11 @@
  *   AI_MAX_TOKENS          output cap per reply, default per provider
  *   AI_EFFORT              Claude only: "low" (default) | "medium" | "high"
  *   ANTHROPIC_API_KEY      secret, AI_PROVIDER=anthropic only
- *   CLOUDFLARE_ACCOUNT_ID  local dev with Workers AI only (the deployed Worker
- *   CLOUDFLARE_API_TOKEN   uses the keyless `AI` binding instead)
+ *   (Deliberately not CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN: Wrangler
+ *   reads those from .env files for its own login, so a Workers-AI-only token
+ *   under those names would block `wrangler deploy`.)
+ *   WORKERS_AI_ACCOUNT_ID  local dev with Workers AI only (the deployed Worker
+ *   WORKERS_AI_API_TOKEN   uses the keyless `AI` binding instead)
  *   ALLOWED_ORIGINS        comma-separated site origins allowed to call the API
  *   RATE_LIMIT_REQUESTS    requests per visitor per window, default 20
  *   RATE_LIMIT_WINDOW_MINUTES  default 10
@@ -81,14 +84,14 @@ export function readAssistantConfig(env: AssistantEnv): AssistantConfig {
   const origins = env.ALLOWED_ORIGINS?.trim() ?? "";
   const provider = readEnum(env, "AI_PROVIDER", PROVIDERS, "workers-ai");
   const apiKey = env.ANTHROPIC_API_KEY?.trim();
-  const accountId = env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const accountId = env.WORKERS_AI_ACCOUNT_ID?.trim();
   // A common mix-up is pasting the login email; the API then answers 404.
   if (accountId && !/^[0-9a-f]{32}$/i.test(accountId)) {
     throw new ConfigError(
-      "CLOUDFLARE_ACCOUNT_ID must be the 32-character Account ID from the Cloudflare dashboard (not an email address or account name).",
+      "WORKERS_AI_ACCOUNT_ID must be the 32-character Account ID from the Cloudflare dashboard (not an email address or account name).",
     );
   }
-  const apiToken = env.CLOUDFLARE_API_TOKEN?.trim();
+  const apiToken = env.WORKERS_AI_API_TOKEN?.trim();
 
   return {
     provider,
