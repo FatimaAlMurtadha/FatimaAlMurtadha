@@ -8,8 +8,10 @@ import {
   type AssistantResponse,
   parseAssistantRequest,
 } from "../../src/features/assistant/contract";
+import type { Language } from "../../src/i18n/languages";
 import { type AssistantConfig, type AssistantEnv, readAssistantConfig } from "./config";
 import { buildRequestContext, buildSystemPrompt } from "./knowledge";
+import { toPlainText } from "./plainText";
 import { type AssistantServices, createProvider as defaultCreateProvider } from "./providers";
 import { ProviderError, type ProviderErrorKind } from "./providers/types";
 import { createRateLimiter } from "./rateLimit";
@@ -42,7 +44,16 @@ const PROVIDER_ERRORS: Record<ProviderErrorKind, { code: AssistantErrorCode; sta
 export function createAssistantHandler(options: HandlerOptions = {}): AssistantHandler {
   const createProvider = options.createProvider ?? defaultCreateProvider;
   const logError = options.logError ?? ((message, error) => console.error(message, error));
-  const systemPrompt = buildSystemPrompt();
+  // One prompt per interface language, built on first use and then reused.
+  const systemPrompts = new Map<Language, string>();
+  const systemPromptFor = (language: Language) => {
+    let prompt = systemPrompts.get(language);
+    if (prompt === undefined) {
+      prompt = buildSystemPrompt(language);
+      systemPrompts.set(language, prompt);
+    }
+    return prompt;
+  };
   // Created on first use, then shared by all requests this instance serves.
   let rateLimiter: ReturnType<typeof createRateLimiter> | undefined;
 
@@ -123,14 +134,19 @@ export function createAssistantHandler(options: HandlerOptions = {}): AssistantH
 
     try {
       const reply = await provider.reply({
-        system: systemPrompt,
+        system: systemPromptFor(assistantRequest.language),
         context: buildRequestContext(assistantRequest.language),
         messages: assistantRequest.messages,
       });
       return respond(200, {
         status: "ok",
-        reply: reply.text,
-        ...(reply.emailDraft !== undefined && { emailDraft: reply.emailDraft }),
+        reply: toPlainText(reply.text),
+        ...(reply.emailDraft !== undefined && {
+          emailDraft: {
+            subject: toPlainText(reply.emailDraft.subject),
+            body: toPlainText(reply.emailDraft.body),
+          },
+        }),
         ...(reply.truncated && { truncated: true }),
       });
     } catch (error) {

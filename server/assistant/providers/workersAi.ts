@@ -3,7 +3,7 @@
  *
  * In the deployed Worker it uses the `AI` binding from wrangler.toml, so no
  * API key exists at all. For `yarn dev` (outside Cloudflare) it can use the
- * Workers AI REST API with CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN from
+ * Workers AI REST API with WORKERS_AI_ACCOUNT_ID + WORKERS_AI_API_TOKEN from
  * .env.local instead.
  */
 import {
@@ -100,6 +100,9 @@ export function createWorkersAiProvider(options: WorkersAiProviderOptions): Assi
             ...request.messages,
           ],
           max_completion_tokens: options.maxTokens,
+          // The default (1) favours varied word choice; factual Q&A in Swedish
+          // and Arabic stays more accurate with less randomness.
+          temperature: 0.3,
           tools: [
             {
               type: "function",

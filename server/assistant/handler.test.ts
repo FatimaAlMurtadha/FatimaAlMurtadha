@@ -47,7 +47,8 @@ describe("assistant handler", () => {
     await handle(chatRequest({ ...QUESTION, language: "ar" }), ENV);
 
     const request = reply.mock.calls[0]?.[0];
-    expect(request?.system).toContain("Customer Purchase Prediction");
+    expect(request?.system).toContain("PORTFOLIO FACTS (in Arabic)");
+    expect(request?.system).toContain("https://github.com/arbazshah52/E-commerce-ML");
     expect(request?.system).toContain("sukaina77150@gmail.com");
     expect(request?.context).toContain("العربية");
   });
@@ -205,5 +206,34 @@ describe("assistant handler with Workers AI", () => {
       ALLOWED_ORIGINS: SITE,
     });
     expect(await response.json()).toEqual({ status: "error", error: "not_configured" });
+  });
+});
+
+describe("assistant handler output", () => {
+  it("removes Markdown from replies and email drafts before they reach visitors", async () => {
+    const handle = createAssistantHandler({
+      createProvider: () => ({
+        name: "markdown",
+        reply: async () => ({
+          text: "#### Skills\n- **React**",
+          emailDraft: { subject: "**Interview**", body: "Hi Fatima,\n\n**Welcome**" },
+          truncated: false,
+        }),
+      }),
+    });
+
+    const body = await (await handle(chatRequest(QUESTION), ENV)).json();
+
+    expect(body.reply).toBe("Skills\n- React");
+    expect(body.emailDraft).toEqual({ subject: "Interview", body: "Hi Fatima,\n\nWelcome" });
+  });
+
+  it("gives the provider the facts in the visitor's language", async () => {
+    const reply = vi.fn(createMockProvider().reply);
+    const handle = createAssistantHandler({ createProvider: () => ({ name: "spy", reply }) });
+
+    await handle(chatRequest({ ...QUESTION, language: "sv" }), ENV);
+
+    expect(reply.mock.calls[0]?.[0].system).toContain("PORTFOLIO FACTS (in Swedish)");
   });
 });

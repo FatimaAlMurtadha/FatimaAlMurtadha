@@ -22,16 +22,16 @@ describe("assistant config", () => {
 
   it("enables REST access only when both account id and token are set", () => {
     expect(
-      readAssistantConfig({ CLOUDFLARE_ACCOUNT_ID: ACCOUNT_ID }).cloudflareRest,
+      readAssistantConfig({ WORKERS_AI_ACCOUNT_ID: ACCOUNT_ID }).cloudflareRest,
     ).toBeUndefined();
     expect(
-      readAssistantConfig({ CLOUDFLARE_ACCOUNT_ID: ACCOUNT_ID, CLOUDFLARE_API_TOKEN: "t" })
+      readAssistantConfig({ WORKERS_AI_ACCOUNT_ID: ACCOUNT_ID, WORKERS_AI_API_TOKEN: "t" })
         .cloudflareRest,
     ).toEqual({ accountId: ACCOUNT_ID, apiToken: "t" });
   });
 
   it("explains a wrong account id, such as the login email", () => {
-    expect(() => readAssistantConfig({ CLOUDFLARE_ACCOUNT_ID: "someone@example.com" })).toThrow(
+    expect(() => readAssistantConfig({ WORKERS_AI_ACCOUNT_ID: "someone@example.com" })).toThrow(
       /32-character Account ID/,
     );
   });
