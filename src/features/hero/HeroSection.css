@@ -1,6 +1,6 @@
-/* The hero: text over a night (dark) / dawn (light) sky scene. Text colours
-   used here are contrast-checked against both sky tones (--scene-sky-top and
-   --scene-sky-mid); the glow and hills stay behind the portrait. */
+/* The hero: text over a gypsum wall (--scene-sky-top → --scene-sky-mid).
+   Text colours used here are contrast-checked against both wall tones, also
+   with a glass beam tint on top; the beams and pools stay on the portrait side. */
 
 .hero {
   position: relative;
@@ -14,7 +14,7 @@
   padding: calc(var(--header-offset) + 54px) 10% 140px;
 }
 
-/* ---------- Sky scene (decorative) ---------- */
+/* ---------- Room scene (decorative) ---------- */
 
 .hero-scene {
   position: absolute;
@@ -24,7 +24,7 @@
   height: 100%;
 }
 
-/* The portrait sits on the inline-end side: mirror the sky for RTL. */
+/* The light falls on the inline-end (portrait) side: mirror for RTL. */
 [dir="rtl"] .hero-scene {
   transform: scaleX(-1);
 }
@@ -46,10 +46,6 @@
   stop-opacity: 0;
 }
 
-.hero-scene__hill-far {
-  fill: var(--scene-hill-far);
-}
-
 .hero-scene__hill-mid {
   fill: var(--scene-hill-mid);
 }
@@ -58,57 +54,53 @@
   fill: var(--scene-hill-near);
 }
 
-/* Sun by day, moon by night (same shape, token colour). */
-.hero-scene__sun {
-  fill: var(--scene-sparkle);
-  opacity: 0.9;
+.hero-scene__skirting {
+  fill: var(--scene-house-shade);
 }
 
-/* Stars only at night (--scene-star-opacity is 0 in the light theme). */
-.hero-scene__star {
-  fill: var(--scene-sparkle);
-  opacity: var(--scene-star-opacity);
-  animation: hero-twinkle 4s ease-in-out infinite;
+/* ---------- Light through the glass ---------- */
+
+.hero-scene__beam,
+.hero-scene__pool {
+  opacity: var(--scene-beam-opacity);
 }
 
-@keyframes hero-twinkle {
-  50% {
-    opacity: calc(var(--scene-star-opacity) * 0.3);
+.hero-scene__pool {
+  filter: blur(6px);
+}
+
+/* The light arrives once the window's panes have lit (see .hero__fanlight-pane),
+   then sways very slowly, as if a cloud moved past the sun. */
+.hero-scene__light {
+  animation: hero-light-in 1.2s ease-out 1.5s both;
+}
+
+.hero-scene__beams {
+  transform-box: view-box;
+  transform-origin: 1400px -60px;
+  animation: hero-beam-sway 16s ease-in-out 2.7s infinite alternate;
+}
+
+.hero-scene__pool {
+  animation: hero-pool-breathe 16s ease-in-out 2.7s infinite alternate;
+}
+
+@keyframes hero-light-in {
+  from {
+    opacity: 0;
   }
 }
 
-/* ---------- Old Sana'a tower houses ---------- */
-
-.hero-scene__house {
-  fill: var(--scene-house);
+@keyframes hero-beam-sway {
+  to {
+    transform: rotate(1.6deg);
+  }
 }
 
-.hero-scene__house-shade {
-  fill: var(--scene-house-shade);
-}
-
-.hero-scene__trim {
-  fill: var(--scene-trim);
-}
-
-.hero-scene__window {
-  fill: var(--scene-house-shade);
-}
-
-/* Windows light up at night (--scene-window-glow is 0 by day, 1 at night). */
-.hero-scene__window-lit {
-  fill: var(--glass-amber);
-  opacity: calc(var(--scene-window-glow) * 0.85);
-  animation: hero-lamplight 6s ease-in-out infinite;
-}
-
-.hero-scene__window-glow {
-  opacity: calc(var(--scene-window-glow) * 0.22);
-}
-
-@keyframes hero-lamplight {
-  50% {
-    opacity: calc(var(--scene-window-glow) * 0.6);
+@keyframes hero-pool-breathe {
+  to {
+    transform: translateX(-24px);
+    opacity: calc(var(--scene-beam-opacity) * 0.7);
   }
 }
 
@@ -121,9 +113,56 @@
   transition: transform 0.4s ease-out;
 }
 
+/* ---------- The Sana'a window around the portrait ---------- */
+
+.hero__window {
+  filter: drop-shadow(0 24px 48px var(--scene-glow));
+}
+
+.hero__fanlight {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Overlap the body by a hair so no seam shows between the two parts. */
+  margin-block-end: -1px;
+}
+
+.hero__fanlight-frame {
+  fill: var(--glass-frame);
+}
+
+.hero__fanlight-pane {
+  stroke: var(--glass-frame);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  /* Lamps being lit: one pane after another. */
+  animation: hero-pane-light 0.6s ease-out both;
+  animation-delay: calc(0.3s + var(--pane, 0) * 0.11s);
+}
+
+@keyframes hero-pane-light {
+  from {
+    opacity: 0.12;
+  }
+}
+
+/* Same 5% frame as the fanlight (padding % is relative to the window width). */
+.hero__window-body {
+  padding: 0 5% 5%;
+  border-radius: 0 0 22px 22px;
+  background: var(--glass-frame);
+}
+
+.hero__portrait-image {
+  width: 100%;
+  border-radius: 0 0 14px 14px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-scene__star,
-  .hero-scene__window-lit {
+  .hero-scene__light,
+  .hero-scene__beams,
+  .hero-scene__pool,
+  .hero__fanlight-pane {
     animation: none;
   }
 
@@ -222,20 +261,13 @@
 }
 
 .hero__portrait {
-  max-width: 38%;
+  flex: none;
+  width: min(36%, 440px);
   text-align: center;
 }
 
-/* Soft glow and a light ring instead of a hard frame. */
-.hero__portrait-image {
-  border-radius: 32px;
-  box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--color-surface) 70%, transparent),
-    0 24px 70px var(--scene-glow);
-}
-
-/* The caption can sit in front of the houses, so it carries its own solid
-   label background: its contrast never depends on the scene behind it. */
+/* The caption can sit in front of the light pools, so it carries its own
+   solid label background: its contrast never depends on the scene behind it. */
 .hero__portrait-caption {
   display: inline-block;
   margin-block-start: 22px;
@@ -250,14 +282,9 @@
 }
 
 @media (max-width: 900px) {
-  /* Stacked layout: text spans the whole sky, so keep the sky quiet behind
-     it — no houses behind the text, and dimmer stars. */
-  .hero-scene__houses {
+  /* Stacked layout: text spans the whole wall, so no light beams behind it. */
+  .hero-scene__light {
     display: none;
-  }
-
-  .hero-scene__star {
-    opacity: calc(var(--scene-star-opacity) * 0.5);
   }
 
   [dir] .hero__variant {
@@ -271,14 +298,12 @@
     text-align: center;
   }
 
-  .hero__content,
-  .hero__portrait {
+  .hero__content {
     max-width: 100%;
   }
 
-  .hero__portrait-image {
-    max-width: min(360px, 100%);
-    margin-inline: auto;
+  .hero__portrait {
+    width: min(340px, 100%);
   }
 
   .hero__quote {

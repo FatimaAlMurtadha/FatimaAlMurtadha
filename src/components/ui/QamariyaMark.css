@@ -10,14 +10,28 @@
   fill: var(--glass-frame);
   stroke: var(--color-primary);
   stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
 }
 
-/* Gypsum tracery between the panes. */
+/* Gypsum tracery between the panes (same thickness at any size). */
 .qamariya-mark__pane {
   stroke: var(--glass-frame);
   stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
 }
 
 .qamariya-mark__sill {
   fill: var(--color-primary);
+}
+
+/* "Lamps being lit": with .qamariya-lights the panes start dim and light up
+   one after another once .is-lit is added (see Section.tsx). */
+.qamariya-lights .qamariya-mark__pane {
+  opacity: 0.18;
+  transition: opacity 0.5s ease;
+  transition-delay: calc(var(--pane, 0) * 0.12s);
+}
+
+.qamariya-lights.is-lit .qamariya-mark__pane {
+  opacity: 1;
 }

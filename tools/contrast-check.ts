@@ -397,9 +397,10 @@ md += `## Design decisions for WCAG
 | Calculated | Resolution |
 |---|---|
 | Border on background: light ${fmt(ratio(light("--color-border"), light("--color-background")))}, dark ${fmt(ratio(dark("--color-border"), dark("--color-background")))} (< 3:1) | The brand border is used only for decorative card edges and dividers. Essential control and input boundaries use \`--color-control-border\` (secondary text colour). |
-| Lamp amber on light background ${fmt(ratio(light("--color-decorative"), light("--color-background")))} | Amber is decoration only (ornaments, the sun), never text. As a button fill it carries dark ink (\`--color-highlight-text\`). |
-| Qamariya glass colours (\`--glass-*\`) | Decoration only: window panes, ornaments, glows and timeline dots. Never text, never behind text, never the only way to tell things apart. Text uses the semantic colours above. |
-| Teal and cobalt as text on light | Deepened variants (\`--color-accent\`, \`--color-secondary\`) pass on every light surface, sky and hill; the brighter glass versions are decoration only. |
+| Lamp amber on light background ${fmt(ratio(light("--color-decorative"), light("--color-background")))} | Amber is decoration only (ornaments, light pools), never text. As a button fill it carries dark ink (\`--color-highlight-text\`). |
+| Qamariya glass colours (\`--glass-*\`) | Decoration only: window panes, ornaments, glows and timeline dots. Never text, never the only way to tell things apart. Text uses the semantic colours above. |
+| Coloured light (hero beams, card spotlight) | The only place glass colour sits behind text, always as a faint tint: hero beams at \`--scene-beam-opacity\` (14%) over the wall, card light at 14% over the card. Worst case with every glass colour and every text colour, both themes: still above 4.5:1. Beams are hidden on narrow screens, where text spans the whole wall. |
+| Emerald and cobalt as text on light | Deepened variants (\`--color-accent\`, \`--color-secondary\`) pass on every light surface, wall and floor; the brighter glass versions are decoration only. |
 `;
 
 console.log(md);

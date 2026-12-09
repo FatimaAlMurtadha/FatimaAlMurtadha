@@ -8,11 +8,15 @@ import { DocumentsSection } from "../features/documents/DocumentsSection";
 import { HeroSection } from "../features/hero/HeroSection";
 import { ProjectsSection } from "../features/projects/ProjectsSection";
 import { SkillsSection } from "../features/skills/SkillsSection";
+import { useCardSpotlight } from "../hooks/useCardSpotlight";
 
 const MAIN_CONTENT_ID = "main-content";
 
 /** Page composition. Section order should match `SECTION_IDS` (the nav order). */
 export function App() {
+  // Cards catch glass-coloured light under the pointer (Card.css).
+  useCardSpotlight();
+
   return (
     <>
       <SiteHeader mainContentId={MAIN_CONTENT_ID} />

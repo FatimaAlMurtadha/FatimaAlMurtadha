@@ -1,146 +1,38 @@
-import { fanlightPane, glassVar } from "../../components/ui/glass";
+import { glassVar } from "../../components/ui/glass";
 
 /**
- * The hero's sky over Old Sana'a: mountains, the clay tower houses with
- * white gypsum bands and their qamariya windows. By day (light theme) a sun
- * and unlit windows; by night (dark theme) a moon, stars and windows glowing
- * in their glass colours. Colours come from the --scene-* and --glass-*
+ * The hero room: a gypsum-white wall and floor, with coloured light falling
+ * from a high qamariya window (off-canvas, top of the portrait side) and
+ * pooling on the floor. By night (dark theme) the wall is dark and the same
+ * glass light glows brighter. Colours come from the --scene-* and --glass-*
  * tokens. Purely decorative.
  *
- * Text never sits on the houses: they stand on the portrait side (and are
- * hidden on narrow screens, see HeroSection.css). Layers carry a depth
- * (--depth) used by the pointer parallax.
+ * The beams are drawn at --scene-beam-opacity; text contrast is checked on
+ * the wall *with* a beam tint on top (tools/contrast-check.ts), and the beams
+ * stay on the portrait side anyway (hidden on narrow screens). Layers carry
+ * a depth (--depth) used by the pointer parallax.
  */
 
 const WIDTH = 1440;
 const HEIGHT = 820;
-const GROUND = 790;
+const FLOOR = 700;
 
-/** Small deterministic random generator, so the scene is the same on every visit. */
-function seeded(seed: number) {
-  let state = seed;
-  return () => {
-    state = (state * 16807) % 2147483647;
-    return (state - 1) / 2147483646;
+/** Where the light enters: above the top edge, on the portrait side. */
+const SOURCE_X = 1400;
+const SOURCE_Y = -60;
+const BEAM_COUNT = 5;
+
+/** Beams fan out from the source, pass behind the window and land side by side on the floor. */
+const BEAMS = Array.from({ length: BEAM_COUNT }, (_, index) => {
+  const landStart = 640 + index * 118;
+  const landEnd = landStart + 96;
+  const sourceStart = SOURCE_X - 70 + index * 30;
+  return {
+    index,
+    path: `M${sourceStart} ${SOURCE_Y} L${sourceStart + 22} ${SOURCE_Y} L${landEnd} ${FLOOR} L${landStart} ${FLOOR}Z`,
+    poolX: (landStart + landEnd) / 2,
   };
-}
-
-const randomStar = seeded(7);
-const STARS = Array.from({ length: 42 }, () => ({
-  x: Math.round(randomStar() * WIDTH),
-  y: Math.round(randomStar() * HEIGHT * 0.5),
-  r: Math.round((0.8 + randomStar() * 1.5) * 10) / 10,
-  delay: Math.round(randomStar() * 40) / 10,
-}));
-
-interface House {
-  x: number;
-  top: number;
-  width: number;
-}
-
-/** Tower houses, standing on the portrait side of the sky (x > 900). */
-const HOUSES: readonly House[] = [
-  { x: 905, top: 470, width: 96 },
-  { x: 1005, top: 400, width: 110 },
-  { x: 1120, top: 445, width: 92 },
-  { x: 1216, top: 380, width: 118 },
-  { x: 1338, top: 430, width: 104 },
-];
-
-const FLOOR_HEIGHT = 78;
-
-function HouseFacade({ house, houseIndex }: { house: House; houseIndex: number }) {
-  const floors = Math.floor((GROUND - house.top - 20) / FLOOR_HEIGHT);
-  const columns = house.width > 100 ? 3 : 2;
-  const windowWidth = 18;
-  const gap = (house.width - columns * windowWidth) / (columns + 1);
-
-  return (
-    <g>
-      <rect
-        className="hero-scene__house"
-        x={house.x}
-        y={house.top}
-        width={house.width}
-        height={GROUND - house.top}
-      />
-      <rect
-        className="hero-scene__house-shade"
-        x={house.x + house.width - 10}
-        y={house.top}
-        width="10"
-        height={GROUND - house.top}
-      />
-      {/* Gypsum crown on top of the tower. */}
-      <rect
-        className="hero-scene__trim"
-        x={house.x}
-        y={house.top - 6}
-        width={house.width}
-        height="6"
-      />
-      {Array.from({ length: floors }, (_, floor) => {
-        const floorTop = house.top + 14 + floor * FLOOR_HEIGHT;
-        return (
-          <g key={floorTop}>
-            <rect
-              className="hero-scene__trim"
-              x={house.x}
-              y={floorTop - 6}
-              width={house.width}
-              height="3"
-            />
-            {Array.from({ length: columns }, (_, column) => {
-              const x = house.x + gap + column * (windowWidth + gap);
-              const fanlightY = floorTop + 16;
-              const paneIndex = houseIndex + floor + column;
-              return (
-                <g key={x}>
-                  {/* Lamp glow behind a lit window (night only). */}
-                  <circle
-                    className="hero-scene__window-glow"
-                    cx={x + windowWidth / 2}
-                    cy={fanlightY + 10}
-                    r="20"
-                    style={{ fill: glassVar(paneIndex) }}
-                  />
-                  {/* Gypsum frame, then the qamariya fanlight with three panes. */}
-                  <path
-                    className="hero-scene__trim"
-                    d={`M${x - 3} ${fanlightY + 34} V${fanlightY} A${windowWidth / 2 + 3} ${windowWidth / 2 + 3} 0 0 1 ${x + windowWidth + 3} ${fanlightY} V${fanlightY + 34}Z`}
-                  />
-                  {[0, 1, 2].map((pane) => (
-                    <path
-                      key={pane}
-                      d={fanlightPane(x + windowWidth / 2, fanlightY, windowWidth / 2, pane, 3)}
-                      style={{ fill: glassVar(paneIndex + pane) }}
-                    />
-                  ))}
-                  <rect
-                    className="hero-scene__window"
-                    x={x}
-                    y={fanlightY + 3}
-                    width={windowWidth}
-                    height="28"
-                  />
-                  <rect
-                    className="hero-scene__window-lit"
-                    x={x}
-                    y={fanlightY + 3}
-                    width={windowWidth}
-                    height="28"
-                    style={{ animationDelay: `${(paneIndex * 0.7) % 5}s` }}
-                  />
-                </g>
-              );
-            })}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
+});
 
 export function HeroScene() {
   return (
@@ -152,7 +44,7 @@ export function HeroScene() {
       focusable="false"
     >
       <defs>
-        <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="hero-wall" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" className="hero-scene__sky-top" />
           <stop offset="1" className="hero-scene__sky-mid" />
         </linearGradient>
@@ -160,48 +52,74 @@ export function HeroScene() {
           <stop offset="0" className="hero-scene__glow-core" />
           <stop offset="1" className="hero-scene__glow-edge" />
         </radialGradient>
+        {/* Light fades as it travels down to the floor. */}
+        <linearGradient id="hero-beam-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="1" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.45" />
+        </linearGradient>
+        <mask
+          id="hero-beam-mask"
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y={SOURCE_Y}
+          width={WIDTH}
+          height={FLOOR - SOURCE_Y}
+        >
+          <rect
+            x="0"
+            y={SOURCE_Y}
+            width={WIDTH}
+            height={FLOOR - SOURCE_Y}
+            fill="url(#hero-beam-fade)"
+          />
+        </mask>
       </defs>
 
-      <rect width={WIDTH} height={HEIGHT} fill="url(#hero-sky)" />
+      {/* The gypsum wall. */}
+      <rect width={WIDTH} height={HEIGHT} fill="url(#hero-wall)" />
 
       <g className="hero-scene__layer" style={{ "--depth": 0.3 }}>
-        <circle cx="1080" cy="560" r="430" fill="url(#hero-glow)" />
-        {STARS.map((star) => (
-          <circle
-            key={`${star.x}-${star.y}`}
-            className="hero-scene__star"
-            cx={star.x}
-            cy={star.y}
-            r={star.r}
-            style={{ animationDelay: `${star.delay}s` }}
+        <circle cx="1060" cy="470" r="420" fill="url(#hero-glow)" />
+      </g>
+
+      {/* The floor and its skirting line. */}
+      <rect
+        className="hero-scene__hill-mid"
+        x="0"
+        y={FLOOR}
+        width={WIDTH}
+        height={HEIGHT - FLOOR}
+      />
+      <rect className="hero-scene__skirting" x="0" y={FLOOR - 2} width={WIDTH} height="2" />
+
+      {/* Coloured light through the qamariya glass. */}
+      <g className="hero-scene__layer hero-scene__light" style={{ "--depth": 0.9 }}>
+        <g className="hero-scene__beams" mask="url(#hero-beam-mask)">
+          {BEAMS.map((beam) => (
+            <path
+              key={beam.index}
+              className="hero-scene__beam"
+              d={beam.path}
+              style={{ fill: glassVar(beam.index) }}
+            />
+          ))}
+        </g>
+        {BEAMS.map((beam) => (
+          <ellipse
+            key={beam.index}
+            className="hero-scene__pool"
+            cx={beam.poolX}
+            cy={FLOOR + 22}
+            rx="58"
+            ry="12"
+            style={{ fill: glassVar(beam.index), "--pane": beam.index }}
           />
-        ))}
-        <circle className="hero-scene__sun" cx="1290" cy="150" r="42" />
-      </g>
-
-      {/* The mountains around Sana'a. */}
-      <g className="hero-scene__layer" style={{ "--depth": 0.8 }}>
-        <path
-          className="hero-scene__hill-far"
-          d="M0 660 L120 610 L230 640 L360 586 L470 628 L600 590 L720 636 L860 560 L980 612 L1110 572 L1240 620 L1360 584 L1440 600 V820 H0Z"
-        />
-      </g>
-      <g className="hero-scene__layer" style={{ "--depth": 1.2 }}>
-        <path
-          className="hero-scene__hill-mid"
-          d="M0 724 C 180 700 360 736 560 716 C 760 696 960 734 1160 712 C 1300 698 1390 710 1440 716 V820 H0Z"
-        />
-      </g>
-
-      <g className="hero-scene__layer hero-scene__houses" style={{ "--depth": 1.6 }}>
-        {HOUSES.map((house, index) => (
-          <HouseFacade key={house.x} house={house} houseIndex={index} />
         ))}
       </g>
 
       <path
         className="hero-scene__hill-near"
-        d={`M0 ${GROUND} C 240 776 480 800 720 788 C 960 776 1200 798 1440 784 V${HEIGHT} H0Z`}
+        d={`M0 790 C 240 776 480 800 720 788 C 960 776 1200 798 1440 784 V${HEIGHT} H0Z`}
       />
     </svg>
   );

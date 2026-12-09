@@ -7,6 +7,7 @@ import { useLanguage } from "../../i18n/useLanguage";
 import "../../components/ui/Button.css";
 import "./HeroSection.css";
 import { HeroScene } from "./HeroScene";
+import { HeroWindow } from "./HeroWindow";
 import { useLanguageIntro } from "./useLanguageIntro";
 import { useSceneParallax } from "./useSceneParallax";
 
@@ -68,13 +69,15 @@ export function HeroSection() {
       </div>
 
       <figure className="hero__portrait">
-        <img
-          className="hero__portrait-image"
-          src={portraitUrl}
-          alt={hero.portraitAlt}
-          width={PORTRAIT_WIDTH}
-          height={PORTRAIT_HEIGHT}
-        />
+        <HeroWindow>
+          <img
+            className="hero__portrait-image"
+            src={portraitUrl}
+            alt={hero.portraitAlt}
+            width={PORTRAIT_WIDTH}
+            height={PORTRAIT_HEIGHT}
+          />
+        </HeroWindow>
         <figcaption className="hero__portrait-caption">{hero.portraitCaption}</figcaption>
       </figure>
     </section>
