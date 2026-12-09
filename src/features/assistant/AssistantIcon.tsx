@@ -21,6 +21,7 @@ export function AssistantIcon({ className }: { className?: string }) {
         strokeLinejoin="round"
       />
       <path
+        className="assistant-icon__spark"
         d="M12 5.6l1.15 2.75 2.75 1.15-2.75 1.15L12 13.4l-1.15-2.75L8.1 9.5l2.75-1.15Z"
         fill="currentColor"
       />

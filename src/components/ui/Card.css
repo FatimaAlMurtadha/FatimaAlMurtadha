@@ -14,20 +14,43 @@
   box-shadow: none;
 }
 
-/* Inline-start edge: flips automatically in RTL. */
+/* Accent: a soft glow from the inline-start top corner (behind the text it
+   only tints the surface slightly; text contrast is checked on top of it). */
 .card--accent-primary {
-  border-inline-start: 4px solid var(--color-card-accent-primary);
+  --card-glow: var(--color-card-accent-primary);
 }
 
 .card--accent-secondary {
-  border-inline-start: 4px solid var(--color-card-accent-secondary);
+  --card-glow: var(--color-card-accent-secondary);
 }
 
 .card--accent-decorative {
-  border-inline-start: 4px solid var(--color-card-accent-decorative);
+  --card-glow: var(--color-card-accent-decorative);
 }
 
-/* Shared card heading style (Sapin). */
+.card--accent-primary,
+.card--accent-secondary,
+.card--accent-decorative,
+.card--glow {
+  background-image: radial-gradient(
+    circle at 0% 0%,
+    color-mix(in srgb, var(--card-glow) 14%, transparent),
+    transparent 55%
+  );
+}
+
+[dir="rtl"] .card--accent-primary,
+[dir="rtl"] .card--accent-secondary,
+[dir="rtl"] .card--accent-decorative,
+[dir="rtl"] .card--glow {
+  background-image: radial-gradient(
+    circle at 100% 0%,
+    color-mix(in srgb, var(--card-glow) 14%, transparent),
+    transparent 55%
+  );
+}
+
+/* Shared card heading style (terracotta). */
 .card__title {
   margin-block-end: 12px;
   font-size: 1.45rem;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WCAG 2.2 contrast verification for the Sapin & Plum design tokens.
+ * WCAG 2.2 contrast verification for the Qamariya design tokens.
  *
  * Reads src/styles/tokens.css, resolves every semantic token for both themes and
  * checks each foreground/background pairing actually used by the site.
@@ -85,14 +85,20 @@ const PAIRS: readonly Pair[] = [
   ["Text", "Secondary text", "--color-text-secondary", "--color-background", TEXT],
   ["Text", "Secondary text on card", "--color-text-secondary", "--color-surface", TEXT],
   ["Text", "Secondary text on alt surface", "--color-text-secondary", "--color-surface-alt", TEXT],
-  ["Text", "Brand heading (Sapin)", "--color-text-brand", "--color-background", TEXT],
+  ["Text", "Brand heading", "--color-text-brand", "--color-background", TEXT],
   ["Text", "Brand heading on card", "--color-text-brand", "--color-card-bg", TEXT],
-  ["Text", "Plum label on page", "--color-label-secondary", "--color-background", TEXT],
-  ["Text", "Plum label on card", "--color-label-secondary", "--color-card-bg", TEXT],
-  ["Text", "Plum label on alt surface", "--color-label-secondary", "--color-card-bg-alt", TEXT],
-  ["Text", "Burgundy label on page", "--color-label-accent", "--color-background", TEXT],
-  ["Text", "Burgundy label on card", "--color-label-accent", "--color-card-bg", TEXT],
-  ["Text", "Burgundy label on alt surface", "--color-label-accent", "--color-card-bg-alt", TEXT],
+  ["Text", "Secondary label on page", "--color-label-secondary", "--color-background", TEXT],
+  ["Text", "Secondary label on card", "--color-label-secondary", "--color-card-bg", TEXT],
+  [
+    "Text",
+    "Secondary label on alt surface",
+    "--color-label-secondary",
+    "--color-card-bg-alt",
+    TEXT,
+  ],
+  ["Text", "Accent label on page", "--color-label-accent", "--color-background", TEXT],
+  ["Text", "Accent label on card", "--color-label-accent", "--color-card-bg", TEXT],
+  ["Text", "Accent label on alt surface", "--color-label-accent", "--color-card-bg-alt", TEXT],
   ["Text", "Selected text (::selection)", "--color-selection-text", "--color-selection-bg", TEXT],
 
   ["Links", "Link on page", "--color-link", "--color-background", TEXT],
@@ -218,6 +224,11 @@ const PAIRS: readonly Pair[] = [
     "Ring is drawn with a 3px offset, so it sits on the page colour, not the button.",
   ],
 
+  ["Code editor", "Code text", "--color-code-text", "--color-code-bg", TEXT],
+  ["Code editor", "Keyword", "--color-code-keyword", "--color-code-bg", TEXT],
+  ["Code editor", "String", "--color-code-string", "--color-code-bg", TEXT],
+  ["Code editor", "Comment", "--color-code-comment", "--color-code-bg", TEXT],
+  ["Code editor", "File name", "--color-code-comment", "--color-code-bar", TEXT],
   ["Assistant", "Visitor message", "--color-chat-visitor-text", "--color-chat-visitor-bg", TEXT],
   [
     "Assistant",
@@ -238,14 +249,47 @@ const PAIRS: readonly Pair[] = [
     1,
     "Decorative: the panel is also separated by its shadow and fill.",
   ],
+  ["Highlight", "Highlight pill text", "--color-highlight-text", "--color-highlight-bg", TEXT],
+  [
+    "Highlight",
+    "Highlight pill text (hover)",
+    "--color-highlight-text",
+    "--color-highlight-bg-hover",
+    TEXT,
+  ],
+  ["Hero scene", "Name on sky", "--color-text-heading", "--scene-sky-top", TEXT],
+  ["Hero scene", "Body text on sky", "--color-text-primary", "--scene-sky-top", TEXT],
+  ["Hero scene", "Muted text on sky", "--color-text-muted", "--scene-sky-top", TEXT],
+  ["Hero scene", "Role (brand) on sky", "--color-text-brand", "--scene-sky-top", TEXT],
+  ["Hero scene", "Body text on mid sky", "--color-text-primary", "--scene-sky-mid", TEXT],
+  ["Hero scene", "Muted text on mid sky", "--color-text-muted", "--scene-sky-mid", TEXT],
+  ["Hero scene", "Role (brand) on mid sky", "--color-text-brand", "--scene-sky-mid", TEXT],
+  ["Hero scene", "Body text on far hill", "--color-text-primary", "--scene-hill-far", TEXT],
+  ["Hero scene", "Muted text on far hill", "--color-text-muted", "--scene-hill-far", TEXT],
+  ["Hero scene", "Muted text on mid hill", "--color-text-muted", "--scene-hill-mid", TEXT],
+  ["Hero scene", "Link/icon on far hill", "--color-link", "--scene-hill-far", TEXT],
+  ["Hero scene", "Link/icon on mid hill", "--color-link", "--scene-hill-mid", TEXT],
+  ["Hero scene", "Control border on mid hill", "--color-control-border", "--scene-hill-mid", UI],
   ["Status", "Success text", "--color-success", "--color-status-bg", TEXT],
   ["Status", "Warning text", "--color-warning", "--color-status-bg", TEXT],
   ["Status", "Error text", "--color-error", "--color-status-bg", TEXT],
   ["Status", "Error text on page", "--color-error", "--color-background", TEXT],
 
-  ["Decorative", "Card accent edge (Sapin)", "--color-card-accent-primary", "--color-card-bg", UI],
-  ["Decorative", "Card accent edge (Plum)", "--color-card-accent-secondary", "--color-card-bg", UI],
-  ["Decorative", "Section rule (Plum)", "--color-rule-secondary", "--color-background", UI],
+  [
+    "Decorative",
+    "Card accent glow (primary)",
+    "--color-card-accent-primary",
+    "--color-card-bg",
+    UI,
+  ],
+  [
+    "Decorative",
+    "Card accent glow (secondary)",
+    "--color-card-accent-secondary",
+    "--color-card-bg",
+    UI,
+  ],
+  ["Decorative", "Section rule", "--color-rule-secondary", "--color-background", UI],
   [
     "Decorative",
     "Card border",
@@ -256,7 +300,7 @@ const PAIRS: readonly Pair[] = [
   ],
   [
     "Decorative",
-    "Ornament (Dusty Rose)",
+    "Ornament (amber)",
     "--color-ornament",
     "--color-background",
     1,
@@ -264,11 +308,11 @@ const PAIRS: readonly Pair[] = [
   ],
   [
     "Decorative",
-    "Dusty Rose as text (NOT USED)",
+    "Amber decoration as text (NOT USED)",
     "--color-decorative",
     "--color-background",
     TEXT,
-    "Reference only: shows why Dusty Rose is forbidden for small text in light theme.",
+    "Reference only: shows why the decorative amber is never used for text in the light theme.",
   ],
 ];
 
@@ -323,7 +367,7 @@ for (const [theme, resolve] of Object.entries(themes)) {
 
 const fmt = (r: number): string => `${r.toFixed(2)}:1`;
 const req = (x: number): string => (x === 1 ? "—" : `${x}:1`);
-let md = `# Contrast Verification Report — Sapin & Plum
+let md = `# Contrast Verification Report — Qamariya
 
 Generated by \`yarn report:contrast\` from \`src/styles/tokens.css\`.
 Do not edit by hand.
@@ -346,16 +390,16 @@ for (const theme of Object.keys(themes)) {
   md += "\n";
 }
 
-md += `## Adjustments made to meet WCAG
+const light = themes.Light;
+const dark = themes.Dark;
+md += `## Design decisions for WCAG
 
-| Issue (calculated) | Resolution |
+| Calculated | Resolution |
 |---|---|
-| Dark Plum \`#B38BA4\` on Surface = ${fmt(ratio("#B38BA4", "#342F35"))}, on Surface Alt = ${fmt(ratio("#B38BA4", "#3D363E"))} (< 4.5:1) | \`--color-label-secondary\` maps to the dark decorative Plum-Rose \`#D5AFBA\` in dark theme. \`#B38BA4\` is kept for rules, edges and ornaments. |
-| Light Border \`#D9CED1\` on Background = ${fmt(ratio("#D9CED1", "#F3EEEC"))} (< 3:1) | Brand Border is used only for decorative card edges/dividers. Essential control and input boundaries use \`--color-control-border\` (Text Secondary). |
-| Dark Border \`#51464F\` on Background = ${fmt(ratio("#51464F", "#28262A"))} (< 3:1) | Same as above. |
-| Light Dusty Rose \`#C39AA6\` on Background = ${fmt(ratio("#C39AA6", "#F3EEEC"))} | Never used for text; decorative ornaments and the text-selection highlight (with Text Primary on top) only. |
-
-No approved brand colour was changed.
+| Border on background: light ${fmt(ratio(light("--color-border"), light("--color-background")))}, dark ${fmt(ratio(dark("--color-border"), dark("--color-background")))} (< 3:1) | The brand border is used only for decorative card edges and dividers. Essential control and input boundaries use \`--color-control-border\` (secondary text colour). |
+| Lamp amber on light background ${fmt(ratio(light("--color-decorative"), light("--color-background")))} | Amber is decoration only (ornaments, the sun), never text. As a button fill it carries dark ink (\`--color-highlight-text\`). |
+| Qamariya glass colours (\`--glass-*\`) | Decoration only: window panes, ornaments, glows and timeline dots. Never text, never behind text, never the only way to tell things apart. Text uses the semantic colours above. |
+| Teal and cobalt as text on light | Deepened variants (\`--color-accent\`, \`--color-secondary\`) pass on every light surface, sky and hill; the brighter glass versions are decoration only. |
 `;
 
 console.log(md);

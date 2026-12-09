@@ -1,0 +1,23 @@
+/* Qamariya fanlight ornament (decorative). Pane colours come from --glass-*. */
+
+.qamariya-mark {
+  display: block;
+  overflow: visible;
+}
+
+.qamariya-mark__frame,
+.qamariya-mark__hub {
+  fill: var(--glass-frame);
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+}
+
+/* Gypsum tracery between the panes. */
+.qamariya-mark__pane {
+  stroke: var(--glass-frame);
+  stroke-width: 1.5;
+}
+
+.qamariya-mark__sill {
+  fill: var(--color-primary);
+}

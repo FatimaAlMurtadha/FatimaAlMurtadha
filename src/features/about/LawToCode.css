@@ -1,0 +1,87 @@
+/* "From law to code" editor in the About section. */
+
+.law-to-code {
+  margin: 8px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  background: var(--color-code-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.law-to-code__bar {
+  padding: 8px 16px;
+  background: var(--color-code-bar);
+  color: var(--color-code-comment);
+  font:
+    500 0.8rem / 1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+.law-to-code__code {
+  margin: 0;
+  /* Reserve the finished snippet's height so typing never moves the page. */
+  min-height: calc(7 * 1.65em + 36px);
+  padding: 18px 20px;
+  overflow-x: auto;
+  color: var(--color-code-text);
+  font:
+    0.9rem / 1.65 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.law-to-code__comment {
+  color: var(--color-code-comment);
+}
+
+.law-to-code__keyword {
+  color: var(--color-code-keyword);
+}
+
+.law-to-code__string {
+  color: var(--color-code-string);
+}
+
+/* The Arabic string reads correctly inside left-to-right code. */
+.law-to-code__string {
+  unicode-bidi: isolate;
+}
+
+.law-to-code__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-inline-start: 1px;
+  vertical-align: -0.2em;
+  background: var(--color-code-keyword);
+  animation: law-to-code-blink 1s steps(1) infinite;
+}
+
+/* Once typing has finished the caret blinks a few times, then rests. */
+.law-to-code__caret.is-idle {
+  animation-iteration-count: 4;
+  animation-fill-mode: forwards;
+}
+
+@keyframes law-to-code-blink {
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .law-to-code__caret {
+    display: none;
+  }
+}

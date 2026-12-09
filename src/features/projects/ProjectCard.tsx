@@ -2,13 +2,15 @@ import { Card } from "../../components/ui/Card";
 import { ExternalLink } from "../../components/ui/ExternalLink";
 import type { Project } from "../../content/projects";
 import { useMessages } from "../../i18n/useLanguage";
+import { ProjectCover } from "./ProjectCover";
 
 export function ProjectCard({ project }: { project: Project }) {
   const { projects } = useMessages();
   const text = projects.items[project.id];
 
   return (
-    <Card as="li" accent="secondary" className="project-card">
+    <Card as="li" className="project-card">
+      <ProjectCover projectId={project.id} />
       <h3 className="card__title">{text.title}</h3>
       <p>{text.summary}</p>
 

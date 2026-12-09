@@ -36,7 +36,7 @@ export function SiteHeader({ mainContentId }: { mainContentId: string }) {
   );
 }
 
-/** Decorative logo: outline in the brand colour (currentColor), dot in Burgundy. */
+/** Decorative logo: outline in the brand colour (currentColor), dot in amber. */
 function BrandMark() {
   return (
     <svg

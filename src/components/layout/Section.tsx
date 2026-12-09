@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { SectionId } from "../../app/sections";
+import { QamariyaMark } from "../ui/QamariyaMark";
 import "./Section.css";
 
 interface SectionProps {
@@ -19,6 +20,7 @@ export function Section({ id, title, children }: SectionProps) {
       <h2 id={headingId} className="section__title">
         {title}
       </h2>
+      <QamariyaMark className="section__ornament" />
       {children}
     </section>
   );

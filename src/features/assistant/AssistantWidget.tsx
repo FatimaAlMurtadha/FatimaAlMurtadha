@@ -1,6 +1,7 @@
 import { Dialog } from "@base-ui/react/dialog";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../../i18n/useLanguage";
+import { readPreference, writePreference } from "../../lib/preferenceStorage";
 import { AssistantComposer } from "./AssistantComposer";
 import { AssistantIcon } from "./AssistantIcon";
 import { AssistantMessageList } from "./AssistantMessageList";
@@ -8,6 +9,18 @@ import { getAssistantEndpoint } from "./assistantClient";
 import { useAssistantChat } from "./useAssistantChat";
 import "../../components/ui/Button.css";
 import "./AssistantWidget.css";
+
+/** Remembers that the visitor has seen the assistant's first-visit greeting. */
+export const ASSISTANT_GREETED_KEY = "assistant-greeted";
+
+/** True on a visitor's first visit: the launcher's spark twinkles to say hello. */
+function useFirstVisitGreeting(): boolean {
+  const [isFirstVisit] = useState(() => readPreference(ASSISTANT_GREETED_KEY) === null);
+  useEffect(() => {
+    if (isFirstVisit) writePreference(ASSISTANT_GREETED_KEY, "1");
+  }, [isFirstVisit]);
+  return isFirstVisit;
+}
 
 /** Floating AI assistant. Renders nothing when no backend is configured. */
 export function AssistantWidget() {
@@ -20,6 +33,7 @@ function AssistantChat({ endpoint }: { endpoint: string }) {
   const { assistant } = messages;
   const chat = useAssistantChat(endpoint, language);
   const [isOpen, setIsOpen] = useState(false);
+  const greet = useFirstVisitGreeting();
   const [isExpanded, setIsExpanded] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -32,7 +46,10 @@ function AssistantChat({ endpoint }: { endpoint: string }) {
     // Non-modal: the page stays usable (scrolling, reading) while chatting.
     // Clicking the page doesn't close the chat; Escape or the close button does.
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen} modal={false} disablePointerDismissal>
-      <Dialog.Trigger className="assistant-launcher" aria-label={assistant.launcherLabel}>
+      <Dialog.Trigger
+        className={greet ? "assistant-launcher assistant-launcher--greet" : "assistant-launcher"}
+        aria-label={assistant.launcherLabel}
+      >
         <AssistantIcon className="assistant-launcher__icon" />
       </Dialog.Trigger>
       <Dialog.Portal>
