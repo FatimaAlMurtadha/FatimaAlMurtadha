@@ -1,0 +1,30 @@
+/* Icons are line drawings in the button's text colour (currentColor), with a
+   faint fill of the same colour. Shows the design you would switch TO
+   (Base UI sets data-pressed while the Qamariya design is on). */
+.design-toggle__icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.design-toggle__fill {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.16;
+}
+
+.design-toggle__icon--sanaa {
+  display: none;
+}
+
+.design-toggle[data-pressed] .design-toggle__icon--sanaa {
+  display: block;
+}
+
+.design-toggle[data-pressed] .design-toggle__icon--qamariya {
+  display: none;
+}

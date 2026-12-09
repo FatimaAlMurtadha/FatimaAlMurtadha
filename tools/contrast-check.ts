@@ -2,8 +2,9 @@
 /**
  * WCAG 2.2 contrast verification for the Qamariya design tokens.
  *
- * Reads src/styles/tokens.css, resolves every semantic token for both themes and
- * checks each foreground/background pairing actually used by the site.
+ * Reads src/styles/tokens.css, resolves every semantic token for each design
+ * (Old Sana'a, Qamariya) in both themes, and checks each foreground/background
+ * pairing actually used by the site, including text under faint glass light.
  *
  *   yarn check:contrast    -> prints report, exits 1 on failure
  *   yarn report:contrast   -> also writes docs/contrast-report.md
@@ -22,18 +23,49 @@ const css = readFileSync(join(root, "src", "styles", "tokens.css"), "utf8").repl
 
 /* ---------- parse tokens ------------------------------------------------ */
 type TokenMap = Record<string, string>;
+interface Attributes {
+  theme: string;
+  design: string;
+}
 
-function block(selectorRe: RegExp): TokenMap {
-  const body = css.match(selectorRe)?.[1];
-  if (body === undefined) throw new Error(`Token block not found: ${selectorRe}`);
+/** Every rule in the file: its selectors and custom-property declarations. */
+const RULES = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selectors = "", body = ""]) => {
   const decls: TokenMap = {};
   for (const [, name, value] of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
     if (name !== undefined && value !== undefined) decls[name] = value.trim();
   }
-  return decls;
+  return { selectors: selectors.split(",").map((sel) => sel.trim()), decls };
+});
+
+/**
+ * Specificity of a selector that applies to <html> with these attributes, or
+ * null if it does not apply. Supports the forms tokens.css uses: `:root` and
+ * chains of `[data-…="…"]`.
+ */
+function specificity(selector: string, attrs: Attributes): number | null {
+  if (selector === ":root") return 1;
+  const parts = [...selector.matchAll(/\[data-(\w+)="([\w-]+)"\]/g)];
+  if (parts.length === 0 || parts.map(([part]) => part).join("") !== selector) return null;
+  const ok = parts.every(([, key, value]) => attrs[key as keyof Attributes] === value);
+  return ok ? parts.length : null;
 }
-const lightRaw = block(/:root,\s*\[data-theme="light"\]\s*\{([\s\S]*?)\n\}/);
-const darkRaw = { ...lightRaw, ...block(/\n\[data-theme="dark"\]\s*\{([\s\S]*?)\n\}/) };
+
+/** The cascade: highest specificity wins, later rules win ties. */
+function tokensFor(attrs: Attributes): TokenMap {
+  const winners: Record<string, { rank: number; value: string }> = {};
+  RULES.forEach(({ selectors, decls }, order) => {
+    const matched = selectors
+      .map((sel) => specificity(sel, attrs))
+      .filter((x): x is number => x !== null);
+    if (matched.length === 0) return;
+    const rank = Math.max(...matched) * 10_000 + order;
+    for (const [name, value] of Object.entries(decls)) {
+      const current = winners[name];
+      if (current === undefined || rank >= current.rank) winners[name] = { rank, value };
+    }
+  });
+  return Object.fromEntries(Object.entries(winners).map(([name, { value }]) => [name, value]));
+}
 
 function resolver(raw: TokenMap): (name: string) => string {
   const resolve = (name: string, seen = new Set<string>()): string => {
@@ -46,7 +78,21 @@ function resolver(raw: TokenMap): (name: string) => string {
   };
   return resolve;
 }
-const themes = { Light: resolver(lightRaw), Dark: resolver(darkRaw) };
+
+const DESIGNS = { sanaa: "Old Sana'a", qamariya: "Qamariya" } as const;
+const THEMES = { light: "Light", dark: "Dark" } as const;
+/** One resolver per design × theme, keyed by its report heading. */
+const themes: Record<string, (name: string) => string> = {};
+for (const [design, designName] of Object.entries(DESIGNS)) {
+  for (const [theme, themeName] of Object.entries(THEMES)) {
+    themes[`${designName} — ${themeName}`] = resolver(tokensFor({ design, theme }));
+  }
+}
+const resolverFor = (design: keyof typeof DESIGNS, theme: keyof typeof THEMES) => {
+  const resolve = themes[`${DESIGNS[design]} — ${THEMES[theme]}`];
+  if (resolve === undefined) throw new Error(`No tokens for ${design}/${theme}`);
+  return resolve;
+};
 
 /* ---------- WCAG maths -------------------------------------------------- */
 function channel(c: number): number {
@@ -63,6 +109,17 @@ function ratio(a: string, b: string): number {
   const lighter = Math.max(luminance(a), luminance(b));
   const darker = Math.min(luminance(a), luminance(b));
   return (lighter + 0.05) / (darker + 0.05);
+}
+
+/** `tint` over `base` at `alpha` (0–1), as a 6-digit hex colour. */
+function blend(base: string, tint: string, alpha: number): string {
+  const rgb = (hex: string) =>
+    [0, 2, 4].map((o) => parseInt(hex.replace("#", "").slice(o, o + 2), 16));
+  const [b, t] = [rgb(base), rgb(tint)];
+  return `#${b
+    .map((v, i) => Math.round(v * (1 - alpha) + (t[i] ?? 0) * alpha))
+    .map((v) => v.toString(16).padStart(2, "0"))
+    .join("")}`;
 }
 
 /* ---------- pairings ---------------------------------------------------- */
@@ -332,7 +389,102 @@ interface Row {
 }
 const rows: Row[] = [];
 let failures = 0;
+/*
+ * Faint glass light behind text: the cards' resting glow / pointer light (14%
+ * of a glass or accent colour over the card, both designs) and the hero light
+ * beams (--scene-beam-opacity over the wall, designs that have beams). For
+ * each background the worst text colour under the worst glass colour is shown.
+ */
+const GLASS = ["ruby", "cobalt", "emerald", "amber", "teal"].map((g) => `--glass-${g}`);
+const CARD_TINTS = [
+  ...GLASS,
+  "--color-card-accent-primary",
+  "--color-card-accent-secondary",
+  "--color-card-accent-decorative",
+];
+const TEXT_ON_LIGHT = [
+  "--color-text-primary",
+  "--color-text-muted",
+  "--color-text-heading",
+  "--color-text-brand",
+  "--color-link",
+  "--color-label-secondary",
+  "--color-label-accent",
+];
+const CARD_LIGHT = 0.14;
+interface TintRow {
+  label: string;
+  bg: string;
+  /** Every light colour that can fall on this background. */
+  tints: readonly string[];
+  /** Text colours used on it (default: every text colour). */
+  texts?: readonly string[];
+  alpha: (resolve: (name: string) => string) => number | null;
+  note?: string;
+}
+const TINT_ROWS: readonly TintRow[] = [
+  {
+    label: "Text on card under glass light",
+    bg: "--color-card-bg",
+    tints: CARD_TINTS,
+    alpha: () => CARD_LIGHT,
+  },
+  {
+    label: "Text on alt card under glass light",
+    bg: "--color-card-bg-alt",
+    // The only muted card (About note) has the secondary accent, so its glow
+    // and pointer light are always that colour. A new muted card with another
+    // accent must be added here.
+    tints: ["--color-card-accent-secondary"],
+    // Its text: accent title, body text (and muted text, for margin). No
+    // links: brand/link colour reaches only 4.37:1 here in Old Sana'a dark.
+    texts: ["--color-label-accent", "--color-text-primary", "--color-text-muted"],
+    alpha: () => CARD_LIGHT,
+    note: "Muted cards: only the About note (accent title, body text); it glows in the secondary accent.",
+  },
+  ...["--scene-sky-top", "--scene-sky-mid", "--scene-hill-mid"].map((bg) => ({
+    label: `Hero text on ${bg.replace("--scene-", "")} under a light beam`,
+    bg,
+    tints: GLASS,
+    alpha: (resolve: (name: string) => string) => {
+      try {
+        return Number.parseFloat(resolve("--scene-beam-opacity"));
+      } catch {
+        return null; // This design has no light beams.
+      }
+    },
+  })),
+];
+
 for (const [theme, resolve] of Object.entries(themes)) {
+  for (const { label, bg, tints, texts = TEXT_ON_LIGHT, alpha: alphaOf, note } of TINT_ROWS) {
+    const alpha = alphaOf(resolve);
+    if (alpha === null) continue;
+    let worst = { r: Number.POSITIVE_INFINITY, fg: "", tint: "", f: "", b: "" };
+    for (const tint of tints) {
+      const b = blend(resolve(bg), resolve(tint), alpha);
+      for (const fg of texts) {
+        const f = resolve(fg);
+        const r = ratio(f, b);
+        if (r < worst.r) worst = { r, fg, tint, f, b };
+      }
+    }
+    const pass = worst.r + 1e-9 >= TEXT;
+    if (!pass) failures++;
+    rows.push({
+      theme,
+      group: "Glass light",
+      label: `${label} (worst case)`,
+      fg: worst.fg,
+      bg: `${bg}\` + ${Math.round(alpha * 100)}% \`${worst.tint}`,
+      f: worst.f.toUpperCase(),
+      b: worst.b.toUpperCase(),
+      r: worst.r,
+      required: TEXT,
+      note: note ?? `Worst of ${tints.length} light colours × ${texts.length} text colours.`,
+      result: pass ? "Pass" : "FAIL",
+    });
+  }
   for (const [group, label, fg, bg, required, note = ""] of PAIRS) {
     const f = resolve(fg),
       b = resolve(bg);
@@ -379,7 +531,7 @@ Thresholds: 4.5:1 normal text (1.4.3), 3:1 large text and essential
 non-text UI (1.4.11). Rows marked "—" are informational
 (decorative or not relied upon; reason in Notes).
 
-**Result: ${failures === 0 ? "all required pairings pass" : `${failures} required pairing(s) FAIL`}** in both themes.
+**Result: ${failures === 0 ? "all required pairings pass" : `${failures} required pairing(s) FAIL`}** in both designs and both themes.
 
 `;
 for (const theme of Object.keys(themes)) {
@@ -390,17 +542,19 @@ for (const theme of Object.keys(themes)) {
   md += "\n";
 }
 
-const light = themes.Light;
-const dark = themes.Dark;
+const light = resolverFor("sanaa", "light");
+const dark = resolverFor("sanaa", "dark");
+const glassLight = resolverFor("qamariya", "light");
+const glassDark = resolverFor("qamariya", "dark");
 md += `## Design decisions for WCAG
 
 | Calculated | Resolution |
 |---|---|
-| Border on background: light ${fmt(ratio(light("--color-border"), light("--color-background")))}, dark ${fmt(ratio(dark("--color-border"), dark("--color-background")))} (< 3:1) | The brand border is used only for decorative card edges and dividers. Essential control and input boundaries use \`--color-control-border\` (secondary text colour). |
+| Border on background: Old Sana'a light ${fmt(ratio(light("--color-border"), light("--color-background")))}, dark ${fmt(ratio(dark("--color-border"), dark("--color-background")))}; Qamariya light ${fmt(ratio(glassLight("--color-border"), glassLight("--color-background")))}, dark ${fmt(ratio(glassDark("--color-border"), glassDark("--color-background")))} (< 3:1) | The brand border is used only for decorative card edges and dividers. Essential control and input boundaries use \`--color-control-border\` (secondary text colour). |
 | Lamp amber on light background ${fmt(ratio(light("--color-decorative"), light("--color-background")))} | Amber is decoration only (ornaments, light pools), never text. As a button fill it carries dark ink (\`--color-highlight-text\`). |
 | Qamariya glass colours (\`--glass-*\`) | Decoration only: window panes, ornaments, glows and timeline dots. Never text, never the only way to tell things apart. Text uses the semantic colours above. |
-| Coloured light (hero beams, card spotlight) | The only place glass colour sits behind text, always as a faint tint: hero beams at \`--scene-beam-opacity\` (14%) over the wall, card light at 14% over the card. Worst case with every glass colour and every text colour, both themes: still above 4.5:1. Beams are hidden on narrow screens, where text spans the whole wall. |
-| Emerald and cobalt as text on light | Deepened variants (\`--color-accent\`, \`--color-secondary\`) pass on every light surface, wall and floor; the brighter glass versions are decoration only. |
+| Coloured light (card glow, Qamariya hero beams and card light) | The only place glass colour sits behind text, always as a faint tint: 14% over a card, \`--scene-beam-opacity\` over the hero wall. Checked above ("Glass light" rows) with every light colour and every text colour. Beams are hidden on narrow screens, where text spans the whole wall. |
+| Teal, emerald and cobalt as text on light | Deepened variants (\`--color-accent\`, \`--color-secondary\`) pass on every light surface, sky, hill, wall and floor; the brighter glass versions are decoration only. |
 `;
 
 console.log(md);

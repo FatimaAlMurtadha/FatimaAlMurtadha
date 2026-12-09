@@ -1,0 +1,66 @@
+/* Qamariya design: a large Sana'a window around the hero portrait, with a
+   fanlight whose panes light up one by one on load (HeroWindow.tsx). */
+
+.hero__window {
+  filter: drop-shadow(0 24px 48px var(--scene-glow));
+}
+
+.hero__fanlight {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Overlap the body by a hair so no seam shows between the two parts. */
+  margin-block-end: -1px;
+}
+
+.hero__fanlight-frame {
+  fill: var(--glass-frame);
+}
+
+.hero__fanlight-pane {
+  stroke: var(--glass-frame);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  /* Lamps being lit: one pane after another. */
+  animation: hero-pane-light 0.6s ease-out both;
+  animation-delay: calc(0.3s + var(--pane, 0) * 0.11s);
+}
+
+@keyframes hero-pane-light {
+  from {
+    opacity: 0.12;
+  }
+}
+
+/* Same 5% frame as the fanlight (padding % is relative to the window width). */
+.hero__window-body {
+  padding: 0 5% 5%;
+  border-radius: 0 0 22px 22px;
+  background: var(--glass-frame);
+}
+
+.hero__portrait--window {
+  flex: none;
+  width: min(36%, 440px);
+  max-width: none;
+}
+
+.hero__portrait--window .hero__portrait-image {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0 0 14px 14px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__fanlight-pane {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__portrait--window {
+    width: min(340px, 100%);
+  }
+}

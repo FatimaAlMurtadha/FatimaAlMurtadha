@@ -35,3 +35,11 @@
     padding: 0 6px;
   }
 }
+
+@media (max-width: 400px) {
+  .language-switcher__option {
+    min-width: 34px;
+    min-height: 36px;
+    padding: 0 4px;
+  }
+}

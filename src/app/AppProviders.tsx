@@ -2,15 +2,18 @@ import { DirectionProvider } from "@base-ui/react/direction-provider";
 import type { ReactNode } from "react";
 import { LanguageProvider } from "../i18n/LanguageProvider";
 import { useLanguage } from "../i18n/useLanguage";
+import { DesignProvider } from "../theme/DesignProvider";
 import { ThemeProvider } from "../theme/ThemeProvider";
 
-/** Application-wide state: theme and language are independent of each other. */
+/** Application-wide state: theme (light/dark), design and language are independent of each other. */
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
-      <LanguageProvider>
-        <BaseUiDirection>{children}</BaseUiDirection>
-      </LanguageProvider>
+      <DesignProvider>
+        <LanguageProvider>
+          <BaseUiDirection>{children}</BaseUiDirection>
+        </LanguageProvider>
+      </DesignProvider>
     </ThemeProvider>
   );
 }

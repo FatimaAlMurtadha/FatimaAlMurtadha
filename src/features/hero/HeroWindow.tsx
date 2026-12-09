@@ -1,18 +1,19 @@
 import type { ReactNode } from "react";
 import { fanlightPane, glassVar } from "../../components/ui/glass";
+import "./HeroWindow.css";
 
 /** Outer ring and inner ring of the fanlight, like a real qamariya. */
 const OUTER_PANES = 7;
 const INNER_PANES = 4;
 
 /**
- * A large Sana'a window around the portrait: a gypsum frame topped by a
+ * Qamariya design — a large Sana'a window around the portrait: a gypsum frame topped by a
  * qamariya fanlight whose glass panes light up one by one on load
  * (HeroSection.css). The fanlight is decorative; the portrait inside keeps
  * its own alt text.
  *
  * The fanlight's frame is 10/200 = 5% of the window's width, the same as the
- * frame around the portrait (padding: 5% in CSS), so the two line up at any size.
+ * frame around the portrait (padding: 5% in HeroWindow.css), so the two line up at any size.
  */
 export function HeroWindow({ children }: { children: ReactNode }) {
   const cx = 100;

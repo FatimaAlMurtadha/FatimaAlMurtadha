@@ -4,6 +4,7 @@ import { SocialLinks } from "../../components/ui/SocialLinks";
 import { LANGUAGE_CONFIG, type Language, SUPPORTED_LANGUAGES } from "../../i18n/languages";
 import { MESSAGES } from "../../i18n/locales";
 import { useLanguage } from "../../i18n/useLanguage";
+import { useDesign } from "../../theme/useDesign";
 import "../../components/ui/Button.css";
 import "./HeroSection.css";
 import { HeroScene } from "./HeroScene";
@@ -43,7 +44,18 @@ export function HeroSection() {
   // Three languages: name and title play through EN/SV/AR once on load.
   const shown = useLanguageIntro(language);
   const heroRef = useRef<HTMLElement>(null);
+  const { design } = useDesign();
   useSceneParallax(heroRef);
+
+  const portrait = (
+    <img
+      className="hero__portrait-image"
+      src={portraitUrl}
+      alt={hero.portraitAlt}
+      width={PORTRAIT_WIDTH}
+      height={PORTRAIT_HEIGHT}
+    />
+  );
 
   return (
     <section ref={heroRef} id="hero" className="hero" aria-labelledby="hero-heading" tabIndex={-1}>
@@ -68,16 +80,13 @@ export function HeroSection() {
         <SocialLinks className="hero__social" />
       </div>
 
-      <figure className="hero__portrait">
-        <HeroWindow>
-          <img
-            className="hero__portrait-image"
-            src={portraitUrl}
-            alt={hero.portraitAlt}
-            width={PORTRAIT_WIDTH}
-            height={PORTRAIT_HEIGHT}
-          />
-        </HeroWindow>
+      <figure
+        className={
+          design === "qamariya" ? "hero__portrait hero__portrait--window" : "hero__portrait"
+        }
+      >
+        {/* Qamariya design: the portrait sits in an arched window. */}
+        {design === "qamariya" ? <HeroWindow>{portrait}</HeroWindow> : portrait}
         <figcaption className="hero__portrait-caption">{hero.portraitCaption}</figcaption>
       </figure>
     </section>

@@ -10,20 +10,28 @@
     />
 
     <!--
-      Apply the theme before the first paint to avoid a light/dark flash.
-      Explicit choice (localStorage "theme") wins, otherwise the OS preference.
-      The storage key must match THEME_STORAGE_KEY in src/theme/theme.ts.
+      Apply the theme and design before the first paint to avoid a flash.
+      Theme: explicit choice (localStorage "theme") wins, otherwise the OS preference.
+      Design: the visitor's choice (localStorage "design"), otherwise Old Sana'a.
+      The storage keys must match THEME_STORAGE_KEY in src/theme/theme.ts and
+      DESIGN_STORAGE_KEY in src/theme/design.ts.
     -->
     <script>
       (() => {
         var theme = null;
+        var design = null;
         try {
           theme = localStorage.getItem("theme");
+          design = localStorage.getItem("design");
         } catch {}
         if (theme !== "light" && theme !== "dark") {
           theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
+        if (design !== "sanaa" && design !== "qamariya") {
+          design = "sanaa";
+        }
         document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-design", design);
       })();
     </script>
 

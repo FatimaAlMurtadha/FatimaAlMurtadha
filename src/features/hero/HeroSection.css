@@ -1,6 +1,7 @@
-/* The hero: text over a gypsum wall (--scene-sky-top → --scene-sky-mid).
-   Text colours used here are contrast-checked against both wall tones, also
-   with a glass beam tint on top; the beams and pools stay on the portrait side. */
+/* The hero: text over a decorative scene, one per design (SanaaScene.css,
+   QamariyaScene.css). Both scenes paint the area behind the text with
+   --scene-sky-top → --scene-sky-mid (and hills/floor); text colours used here
+   are contrast-checked against those tones in every design and theme. */
 
 .hero {
   position: relative;
@@ -14,7 +15,7 @@
   padding: calc(var(--header-offset) + 54px) 10% 140px;
 }
 
-/* ---------- Room scene (decorative) ---------- */
+/* ---------- Sky scene (decorative) ---------- */
 
 .hero-scene {
   position: absolute;
@@ -24,7 +25,7 @@
   height: 100%;
 }
 
-/* The light falls on the inline-end (portrait) side: mirror for RTL. */
+/* The portrait sits on the inline-end side: mirror the scene for RTL. */
 [dir="rtl"] .hero-scene {
   transform: scaleX(-1);
 }
@@ -54,56 +55,6 @@
   fill: var(--scene-hill-near);
 }
 
-.hero-scene__skirting {
-  fill: var(--scene-house-shade);
-}
-
-/* ---------- Light through the glass ---------- */
-
-.hero-scene__beam,
-.hero-scene__pool {
-  opacity: var(--scene-beam-opacity);
-}
-
-.hero-scene__pool {
-  filter: blur(6px);
-}
-
-/* The light arrives once the window's panes have lit (see .hero__fanlight-pane),
-   then sways very slowly, as if a cloud moved past the sun. */
-.hero-scene__light {
-  animation: hero-light-in 1.2s ease-out 1.5s both;
-}
-
-.hero-scene__beams {
-  transform-box: view-box;
-  transform-origin: 1400px -60px;
-  animation: hero-beam-sway 16s ease-in-out 2.7s infinite alternate;
-}
-
-.hero-scene__pool {
-  animation: hero-pool-breathe 16s ease-in-out 2.7s infinite alternate;
-}
-
-@keyframes hero-light-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes hero-beam-sway {
-  to {
-    transform: rotate(1.6deg);
-  }
-}
-
-@keyframes hero-pool-breathe {
-  to {
-    transform: translateX(-24px);
-    opacity: calc(var(--scene-beam-opacity) * 0.7);
-  }
-}
-
 /* 3D depth: layers drift with the pointer (variables set by HeroSection). */
 .hero-scene__layer {
   transform: translate(
@@ -113,59 +64,7 @@
   transition: transform 0.4s ease-out;
 }
 
-/* ---------- The Sana'a window around the portrait ---------- */
-
-.hero__window {
-  filter: drop-shadow(0 24px 48px var(--scene-glow));
-}
-
-.hero__fanlight {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* Overlap the body by a hair so no seam shows between the two parts. */
-  margin-block-end: -1px;
-}
-
-.hero__fanlight-frame {
-  fill: var(--glass-frame);
-}
-
-.hero__fanlight-pane {
-  stroke: var(--glass-frame);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-  /* Lamps being lit: one pane after another. */
-  animation: hero-pane-light 0.6s ease-out both;
-  animation-delay: calc(0.3s + var(--pane, 0) * 0.11s);
-}
-
-@keyframes hero-pane-light {
-  from {
-    opacity: 0.12;
-  }
-}
-
-/* Same 5% frame as the fanlight (padding % is relative to the window width). */
-.hero__window-body {
-  padding: 0 5% 5%;
-  border-radius: 0 0 22px 22px;
-  background: var(--glass-frame);
-}
-
-.hero__portrait-image {
-  width: 100%;
-  border-radius: 0 0 14px 14px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-scene__light,
-  .hero-scene__beams,
-  .hero-scene__pool,
-  .hero__fanlight-pane {
-    animation: none;
-  }
-
   .hero-scene__layer {
     transform: none;
   }
@@ -261,13 +160,20 @@
 }
 
 .hero__portrait {
-  flex: none;
-  width: min(36%, 440px);
+  max-width: 38%;
   text-align: center;
 }
 
-/* The caption can sit in front of the light pools, so it carries its own
-   solid label background: its contrast never depends on the scene behind it. */
+/* Soft glow and a light ring instead of a hard frame. */
+.hero__portrait-image {
+  border-radius: 32px;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--color-surface) 70%, transparent),
+    0 24px 70px var(--scene-glow);
+}
+
+/* The caption can sit in front of the houses or light pools, so it carries
+   its own solid label background: its contrast never depends on the scene. */
 .hero__portrait-caption {
   display: inline-block;
   margin-block-start: 22px;
@@ -282,11 +188,6 @@
 }
 
 @media (max-width: 900px) {
-  /* Stacked layout: text spans the whole wall, so no light beams behind it. */
-  .hero-scene__light {
-    display: none;
-  }
-
   [dir] .hero__variant {
     text-align: center;
   }
@@ -298,12 +199,14 @@
     text-align: center;
   }
 
-  .hero__content {
+  .hero__content,
+  .hero__portrait {
     max-width: 100%;
   }
 
-  .hero__portrait {
-    width: min(340px, 100%);
+  .hero__portrait-image {
+    max-width: min(360px, 100%);
+    margin-inline: auto;
   }
 
   .hero__quote {

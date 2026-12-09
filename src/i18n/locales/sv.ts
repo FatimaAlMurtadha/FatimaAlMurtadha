@@ -10,6 +10,7 @@ export const sv: Messages = {
     mainNavigation: "Huvudnavigering",
     languageSwitcher: "Språk",
     darkTheme: "Mörkt tema",
+    qamariyaDesign: "Qamariya-design",
     openMenu: "Öppna menyn",
     closeMenu: "Stäng menyn",
     menuTitle: "Meny",

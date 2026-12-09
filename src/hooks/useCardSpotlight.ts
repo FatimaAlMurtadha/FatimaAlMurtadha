@@ -5,8 +5,9 @@ import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
  * Cards catch a soft glass-coloured light under the pointer, like sunlight
  * through a qamariya. One delegated listener on the document; writes
  * --spot-x / --spot-y (px, relative to the card) and toggles .is-spotlit,
- * read by Card.css. The tint is the same 14% as the cards' resting glow, so
- * text contrast is unchanged. Mouse/trackpad only, off for reduced motion.
+ * read by Card.css in the Qamariya design (no visible effect otherwise).
+ * The tint is the same 14% as the cards' resting glow, so text contrast is
+ * unchanged. Mouse/trackpad only, off for reduced motion.
  */
 export function useCardSpotlight(cardSelector = ".card"): void {
   const reducedMotion = usePrefersReducedMotion();

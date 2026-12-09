@@ -16,7 +16,8 @@ interface SectionProps {
  */
 export function Section({ id, title, children }: SectionProps) {
   const headingId = `${id}-heading`;
-  // The ornament's glass panes light up one by one when the section scrolls in.
+  // Qamariya design: the ornament's glass panes light up one by one when the
+  // section scrolls in (QamariyaMark.css; no effect in the Old Sana'a design).
   const ornamentRef = useRef<HTMLDivElement>(null);
   const { animate, revealed } = useRevealOnce(ornamentRef);
   const ornamentClass = [

@@ -1,0 +1,79 @@
+/* Old Sana'a design: the hero sky — sun/moon, stars and tower houses with
+   qamariya windows (SanaaScene.tsx). Shared scene rules: HeroSection.css. */
+
+.hero-scene__hill-far {
+  fill: var(--scene-hill-far);
+}
+
+/* Sun by day, moon by night (same shape, token colour). */
+.hero-scene__sun {
+  fill: var(--scene-sparkle);
+  opacity: 0.9;
+}
+
+/* Stars only at night (--scene-star-opacity is 0 in the light theme). */
+.hero-scene__star {
+  fill: var(--scene-sparkle);
+  opacity: var(--scene-star-opacity);
+  animation: hero-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes hero-twinkle {
+  50% {
+    opacity: calc(var(--scene-star-opacity) * 0.3);
+  }
+}
+
+/* ---------- Old Sana'a tower houses ---------- */
+
+.hero-scene__house {
+  fill: var(--scene-house);
+}
+
+.hero-scene__house-shade {
+  fill: var(--scene-house-shade);
+}
+
+.hero-scene__trim {
+  fill: var(--scene-trim);
+}
+
+.hero-scene__window {
+  fill: var(--scene-house-shade);
+}
+
+/* Windows light up at night (--scene-window-glow is 0 by day, 1 at night). */
+.hero-scene__window-lit {
+  fill: var(--glass-amber);
+  opacity: calc(var(--scene-window-glow) * 0.85);
+  animation: hero-lamplight 6s ease-in-out infinite;
+}
+
+.hero-scene__window-glow {
+  opacity: calc(var(--scene-window-glow) * 0.22);
+}
+
+@keyframes hero-lamplight {
+  50% {
+    opacity: calc(var(--scene-window-glow) * 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene__star,
+  .hero-scene__window-lit {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Stacked layout: text spans the whole sky, so keep the sky quiet behind
+     it — no houses behind the text, and dimmer stars. */
+  .hero-scene__houses {
+    display: none;
+  }
+
+  .hero-scene__star {
+    opacity: calc(var(--scene-star-opacity) * 0.5);
+  }
+}

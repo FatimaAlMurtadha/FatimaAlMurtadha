@@ -18,6 +18,7 @@ beforeEach(() => {
   window.localStorage.clear();
   resetSystemColorScheme();
   document.documentElement.removeAttribute("data-theme");
+  document.documentElement.removeAttribute("data-design");
   document.documentElement.lang = "en";
   document.documentElement.dir = "ltr";
 });

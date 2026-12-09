@@ -1,6 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { renderApp } from "../test/renderApp";
+import { DESIGN_STORAGE_KEY } from "../theme/design";
 import { THEME_STORAGE_KEY } from "../theme/theme";
 import { SECTION_IDS } from "./sections";
 
@@ -63,6 +64,33 @@ describe("App", () => {
     expect(document.documentElement).toHaveAttribute("data-theme", "dark");
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
     expect(document.documentElement).toHaveAttribute("lang", "sv");
+  });
+});
+
+describe("Design switch", () => {
+  it("switches between Old Sana'a and Qamariya without affecting theme or language", async () => {
+    const { user } = renderApp();
+    await user.click(screen.getByRole("button", { name: /^AR/ }));
+    await user.click(screen.getByRole("button", { name: "المظهر الداكن" }));
+    const toggle = screen.getByRole("button", { name: "تصميم القمرية" });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(document.documentElement).toHaveAttribute("data-design", "sanaa");
+    expect(document.querySelector(".hero__window")).toBeNull();
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(document.documentElement).toHaveAttribute("data-design", "qamariya");
+    expect(window.localStorage.getItem(DESIGN_STORAGE_KEY)).toBe("qamariya");
+    // The Qamariya hero: the portrait (same alt text) inside the arched window.
+    expect(document.querySelector(".hero__window img.hero__portrait-image")).not.toBeNull();
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(document.documentElement).toHaveAttribute("lang", "ar");
+
+    await user.click(toggle);
+
+    expect(document.documentElement).toHaveAttribute("data-design", "sanaa");
+    expect(document.querySelector(".hero__window")).toBeNull();
   });
 });
 

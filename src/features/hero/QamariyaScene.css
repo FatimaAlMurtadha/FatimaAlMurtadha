@@ -1,0 +1,69 @@
+/* Qamariya design: the hero room — a gypsum wall and floor with coloured
+   light through the glass (QamariyaScene.tsx). Shared scene rules:
+   HeroSection.css. Text contrast is checked on the wall with a beam tint on
+   top; the beams stay on the portrait side and are hidden on narrow screens. */
+
+.hero-scene__skirting {
+  fill: var(--scene-house-shade);
+}
+
+/* ---------- Light through the glass ---------- */
+
+.hero-scene__beam,
+.hero-scene__pool {
+  opacity: var(--scene-beam-opacity);
+}
+
+.hero-scene__pool {
+  filter: blur(6px);
+}
+
+/* The light arrives once the window's panes have lit (see .hero__fanlight-pane),
+   then sways very slowly, as if a cloud moved past the sun. */
+.hero-scene__light {
+  animation: hero-light-in 1.2s ease-out 1.5s both;
+}
+
+.hero-scene__beams {
+  transform-box: view-box;
+  transform-origin: 1400px -60px;
+  animation: hero-beam-sway 16s ease-in-out 2.7s infinite alternate;
+}
+
+.hero-scene__pool {
+  animation: hero-pool-breathe 16s ease-in-out 2.7s infinite alternate;
+}
+
+@keyframes hero-light-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-beam-sway {
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes hero-pool-breathe {
+  to {
+    transform: translateX(-24px);
+    opacity: calc(var(--scene-beam-opacity) * 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene__light,
+  .hero-scene__beams,
+  .hero-scene__pool {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Stacked layout: text spans the whole wall, so no light beams behind it. */
+  .hero-scene__light {
+    display: none;
+  }
+}

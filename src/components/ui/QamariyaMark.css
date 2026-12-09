@@ -24,14 +24,14 @@
   fill: var(--color-primary);
 }
 
-/* "Lamps being lit": with .qamariya-lights the panes start dim and light up
-   one after another once .is-lit is added (see Section.tsx). */
-.qamariya-lights .qamariya-mark__pane {
+/* Qamariya design — "lamps being lit": with .qamariya-lights the panes start
+   dim and light up one after another once .is-lit is added (Section.tsx). */
+[data-design="qamariya"] .qamariya-lights .qamariya-mark__pane {
   opacity: 0.18;
   transition: opacity 0.5s ease;
   transition-delay: calc(var(--pane, 0) * 0.12s);
 }
 
-.qamariya-lights.is-lit .qamariya-mark__pane {
+[data-design="qamariya"] .qamariya-lights.is-lit .qamariya-mark__pane {
   opacity: 1;
 }

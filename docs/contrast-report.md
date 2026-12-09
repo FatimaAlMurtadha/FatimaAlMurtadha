@@ -10,12 +10,207 @@ Thresholds: 4.5:1 normal text (1.4.3), 3:1 large text and essential
 non-text UI (1.4.11). Rows marked "—" are informational
 (decorative or not relied upon; reason in Notes).
 
-**Result: all required pairings pass** in both themes.
+**Result: all required pairings pass** in both designs and both themes.
 
-## Light theme
+## Old Sana'a — Light theme
 
 | Group | Pairing | Foreground | Background | Ratio | Required | Result | Notes |
 |---|---|---|---|---|---|---|---|
+| Glass light | Text on card under glass light (worst case) | `--color-text-brand` #8F3519 | `--color-card-bg` + 14% `--color-card-accent-primary` #EFE0D8 | 6.07:1 | 4.5:1 | Pass | Worst of 8 light colours × 7 text colours. |
+| Glass light | Text on alt card under glass light (worst case) | `--color-label-accent` #125A62 | `--color-card-bg-alt` + 14% `--color-card-accent-secondary` #D0D1C3 | 5.10:1 | 4.5:1 | Pass | Muted cards: only the About note (accent title, body text); it glows in the secondary accent. |
+| Text | Primary text | `--color-text-primary` #2A1E16 | `--color-background` #F7F1E8 | 14.43:1 | 4.5:1 | Pass |  |
+| Text | Primary text on card | `--color-text-primary` #2A1E16 | `--color-surface` #FFFCF7 | 15.84:1 | 4.5:1 | Pass |  |
+| Text | Primary text on alt surface | `--color-text-primary` #2A1E16 | `--color-surface-alt` #EFE4D3 | 12.89:1 | 4.5:1 | Pass |  |
+| Text | Secondary text | `--color-text-secondary` #5E4A3B | `--color-background` #F7F1E8 | 7.43:1 | 4.5:1 | Pass |  |
+| Text | Secondary text on card | `--color-text-secondary` #5E4A3B | `--color-surface` #FFFCF7 | 8.15:1 | 4.5:1 | Pass |  |
+| Text | Secondary text on alt surface | `--color-text-secondary` #5E4A3B | `--color-surface-alt` #EFE4D3 | 6.63:1 | 4.5:1 | Pass |  |
+| Text | Brand heading | `--color-text-brand` #8F3519 | `--color-background` #F7F1E8 | 6.95:1 | 4.5:1 | Pass |  |
+| Text | Brand heading on card | `--color-text-brand` #8F3519 | `--color-card-bg` #FFFCF7 | 7.62:1 | 4.5:1 | Pass |  |
+| Text | Secondary label on page | `--color-label-secondary` #2F4A86 | `--color-background` #F7F1E8 | 7.65:1 | 4.5:1 | Pass |  |
+| Text | Secondary label on card | `--color-label-secondary` #2F4A86 | `--color-card-bg` #FFFCF7 | 8.39:1 | 4.5:1 | Pass |  |
+| Text | Secondary label on alt surface | `--color-label-secondary` #2F4A86 | `--color-card-bg-alt` #EFE4D3 | 6.83:1 | 4.5:1 | Pass |  |
+| Text | Accent label on page | `--color-label-accent` #125A62 | `--color-background` #F7F1E8 | 7.02:1 | 4.5:1 | Pass |  |
+| Text | Accent label on card | `--color-label-accent` #125A62 | `--color-card-bg` #FFFCF7 | 7.70:1 | 4.5:1 | Pass |  |
+| Text | Accent label on alt surface | `--color-label-accent` #125A62 | `--color-card-bg-alt` #EFE4D3 | 6.27:1 | 4.5:1 | Pass |  |
+| Text | Selected text (::selection) | `--color-selection-text` #2A1E16 | `--color-selection-bg` #F2D3B8 | 11.41:1 | 4.5:1 | Pass |  |
+| Links | Link on page | `--color-link` #8F3519 | `--color-background` #F7F1E8 | 6.95:1 | 4.5:1 | Pass |  |
+| Links | Link on card | `--color-link` #8F3519 | `--color-card-bg` #FFFCF7 | 7.62:1 | 4.5:1 | Pass |  |
+| Links | Link hover on page | `--color-link-hover` #76290F | `--color-background` #F7F1E8 | 8.93:1 | 4.5:1 | Pass |  |
+| Links | Link hover on card | `--color-link-hover` #76290F | `--color-card-bg` #FFFCF7 | 9.80:1 | 4.5:1 | Pass |  |
+| Links | Link vs. surrounding body text (card) | `--color-link` #8F3519 | `--color-text-primary` #2A1E16 | 2.08:1 | — | Info | Not relied on: links in running text are underlined (WCAG 1.4.1). |
+| Navigation | Nav item | `--color-nav-text` #5E4A3B | `--color-header-bg` #F7F1E8 | 7.43:1 | 4.5:1 | Pass |  |
+| Navigation | Nav item hover | `--color-nav-text-hover` #8F3519 | `--color-header-bg` #F7F1E8 | 6.95:1 | 4.5:1 | Pass |  |
+| Navigation | Nav item active | `--color-nav-text-active` #8F3519 | `--color-header-bg` #F7F1E8 | 6.95:1 | 4.5:1 | Pass |  |
+| Navigation | Active indicator bar | `--color-nav-indicator` #8F3519 | `--color-header-bg` #F7F1E8 | 6.95:1 | 3:1 | Pass |  |
+| Navigation | Drawer link | `--color-text-primary` #2A1E16 | `--color-drawer-bg` #FFFCF7 | 15.84:1 | 4.5:1 | Pass |  |
+| Navigation | Drawer link active/hover | `--color-nav-text-active` #8F3519 | `--color-drawer-bg` #FFFCF7 | 7.62:1 | 4.5:1 | Pass |  |
+| Buttons | Primary button text | `--color-button-primary-text` #FFFFFF | `--color-button-primary-bg` #8F3519 | 7.80:1 | 4.5:1 | Pass |  |
+| Buttons | Primary button text (hover) | `--color-button-primary-text` #FFFFFF | `--color-button-primary-bg-hover` #76290F | 10.03:1 | 4.5:1 | Pass |  |
+| Buttons | Primary button vs. page | `--color-button-primary-bg` #8F3519 | `--color-background` #F7F1E8 | 6.95:1 | 3:1 | Pass |  |
+| Buttons | Accent button text (outline, on card) | `--color-button-accent-text` #125A62 | `--color-card-bg` #FFFCF7 | 7.70:1 | 4.5:1 | Pass |  |
+| Buttons | Accent button border vs. card | `--color-button-accent-border` #125A62 | `--color-card-bg` #FFFCF7 | 7.70:1 | 3:1 | Pass |  |
+| Buttons | Accent button text (hover, filled) | `--color-button-accent-text-hover` #FFFFFF | `--color-button-accent-bg-hover` #125A62 | 7.88:1 | 4.5:1 | Pass |  |
+| Buttons | Accent button text (filled, accent-hover) | `--color-button-text` #FFFFFF | `--color-accent-hover` #0D454B | 10.66:1 | 4.5:1 | Pass |  |
+| Controls | Control text | `--color-control-text` #2A1E16 | `--color-control-bg` #FFFCF7 | 15.84:1 | 4.5:1 | Pass |  |
+| Controls | Control text (hover) | `--color-control-text-hover` #8F3519 | `--color-control-bg-hover` #EFE4D3 | 6.21:1 | 4.5:1 | Pass |  |
+| Controls | Control border vs. page | `--color-control-border` #5E4A3B | `--color-background` #F7F1E8 | 7.43:1 | 3:1 | Pass |  |
+| Controls | Control border vs. control fill | `--color-control-border` #5E4A3B | `--color-control-bg` #FFFCF7 | 8.15:1 | 3:1 | Pass |  |
+| Controls | Control border (hover) vs. page | `--color-control-border-hover` #8F3519 | `--color-background` #F7F1E8 | 6.95:1 | 3:1 | Pass |  |
+| Controls | Selected control text | `--color-selected-text` #FFFFFF | `--color-selected-bg` #8F3519 | 7.80:1 | 4.5:1 | Pass |  |
+| Controls | Selected control vs. page | `--color-selected-bg` #8F3519 | `--color-background` #F7F1E8 | 6.95:1 | 3:1 | Pass |  |
+| Controls | Selected control text (hover) | `--color-selected-text` #FFFFFF | `--color-selected-bg-hover` #76290F | 10.03:1 | 4.5:1 | Pass |  |
+| Controls | Disabled text | `--color-disabled-text` #5E4A3B | `--color-disabled-bg` #EFE4D3 | 6.63:1 | 4.5:1 | Pass | Disabled controls are exempt from 1.4.3; kept legible anyway. |
+| Forms | Input text | `--color-input-text` #2A1E16 | `--color-input-bg` #FFFCF7 | 15.84:1 | 4.5:1 | Pass |  |
+| Forms | Placeholder | `--color-input-placeholder` #5E4A3B | `--color-input-bg` #FFFCF7 | 8.15:1 | 4.5:1 | Pass |  |
+| Forms | Input border vs. page | `--color-input-border` #5E4A3B | `--color-background` #F7F1E8 | 7.43:1 | 3:1 | Pass |  |
+| Forms | Input border vs. input fill | `--color-input-border` #5E4A3B | `--color-input-bg` #FFFCF7 | 8.15:1 | 3:1 | Pass |  |
+| Forms | Input border (focus) | `--color-input-border-focus` #8F3519 | `--color-input-bg` #FFFCF7 | 7.62:1 | 3:1 | Pass |  |
+| Focus | Focus ring vs. page | `--color-focus-ring` #8F3519 | `--color-background` #F7F1E8 | 6.95:1 | 3:1 | Pass |  |
+| Focus | Focus ring vs. card | `--color-focus-ring` #8F3519 | `--color-card-bg` #FFFCF7 | 7.62:1 | 3:1 | Pass |  |
+| Focus | Focus ring vs. alt surface | `--color-focus-ring` #8F3519 | `--color-surface-alt` #EFE4D3 | 6.21:1 | 3:1 | Pass |  |
+| Focus | Focus ring vs. primary button (offset gap) | `--color-focus-ring` #8F3519 | `--color-button-primary-bg` #8F3519 | 1.00:1 | — | Info | Ring is drawn with a 3px offset, so it sits on the page colour, not the button. |
+| Code editor | Code text | `--color-code-text` #F7EEE4 | `--color-code-bg` #1F1612 | 15.49:1 | 4.5:1 | Pass |  |
+| Code editor | Keyword | `--color-code-keyword` #F59A6E | `--color-code-bg` #1F1612 | 8.23:1 | 4.5:1 | Pass |  |
+| Code editor | String | `--color-code-string` #7FD0D2 | `--color-code-bg` #1F1612 | 10.03:1 | 4.5:1 | Pass |  |
+| Code editor | Comment | `--color-code-comment` #BCAC99 | `--color-code-bg` #1F1612 | 8.04:1 | 4.5:1 | Pass |  |
+| Code editor | File name | `--color-code-comment` #BCAC99 | `--color-code-bar` #2B1F19 | 7.24:1 | 4.5:1 | Pass |  |
+| Assistant | Visitor message | `--color-chat-visitor-text` #FFFFFF | `--color-chat-visitor-bg` #8F3519 | 7.80:1 | 4.5:1 | Pass |  |
+| Assistant | Assistant message | `--color-chat-assistant-text` #2A1E16 | `--color-chat-assistant-bg` #EFE4D3 | 12.89:1 | 4.5:1 | Pass |  |
+| Assistant | Muted text in panel | `--color-text-muted` #5E4A3B | `--color-chat-panel-bg` #FFFCF7 | 8.15:1 | 4.5:1 | Pass |  |
+| Assistant | Link in assistant message | `--color-link` #8F3519 | `--color-chat-assistant-bg` #EFE4D3 | 6.21:1 | 4.5:1 | Pass |  |
+| Assistant | Launcher vs. page | `--color-button-primary-bg` #8F3519 | `--color-background` #F7F1E8 | 6.95:1 | 3:1 | Pass |  |
+| Assistant | Launcher icon | `--color-button-primary-text` #FFFFFF | `--color-button-primary-bg` #8F3519 | 7.80:1 | 3:1 | Pass |  |
+| Assistant | Panel edge vs. page | `--color-card-border` #E2D4C1 | `--color-background` #F7F1E8 | 1.30:1 | — | Info | Decorative: the panel is also separated by its shadow and fill. |
+| Highlight | Highlight pill text | `--color-highlight-text` #2A1E16 | `--color-highlight-bg` #F0B54A | 8.81:1 | 4.5:1 | Pass |  |
+| Highlight | Highlight pill text (hover) | `--color-highlight-text` #2A1E16 | `--color-highlight-bg-hover` #F5C46A | 10.02:1 | 4.5:1 | Pass |  |
+| Hero scene | Name on sky | `--color-text-heading` #2A1E16 | `--scene-sky-top` #F3E6D3 | 13.17:1 | 4.5:1 | Pass |  |
+| Hero scene | Body text on sky | `--color-text-primary` #2A1E16 | `--scene-sky-top` #F3E6D3 | 13.17:1 | 4.5:1 | Pass |  |
+| Hero scene | Muted text on sky | `--color-text-muted` #5E4A3B | `--scene-sky-top` #F3E6D3 | 6.78:1 | 4.5:1 | Pass |  |
+| Hero scene | Role (brand) on sky | `--color-text-brand` #8F3519 | `--scene-sky-top` #F3E6D3 | 6.34:1 | 4.5:1 | Pass |  |
+| Hero scene | Body text on mid sky | `--color-text-primary` #2A1E16 | `--scene-sky-mid` #EBD3B8 | 11.22:1 | 4.5:1 | Pass |  |
+| Hero scene | Muted text on mid sky | `--color-text-muted` #5E4A3B | `--scene-sky-mid` #EBD3B8 | 5.77:1 | 4.5:1 | Pass |  |
+| Hero scene | Role (brand) on mid sky | `--color-text-brand` #8F3519 | `--scene-sky-mid` #EBD3B8 | 5.40:1 | 4.5:1 | Pass |  |
+| Hero scene | Body text on far hill | `--color-text-primary` #2A1E16 | `--scene-hill-far` #EADBC7 | 11.93:1 | 4.5:1 | Pass |  |
+| Hero scene | Muted text on far hill | `--color-text-muted` #5E4A3B | `--scene-hill-far` #EADBC7 | 6.14:1 | 4.5:1 | Pass |  |
+| Hero scene | Muted text on mid hill | `--color-text-muted` #5E4A3B | `--scene-hill-mid` #E2CDB3 | 5.41:1 | 4.5:1 | Pass |  |
+| Hero scene | Link/icon on far hill | `--color-link` #8F3519 | `--scene-hill-far` #EADBC7 | 5.74:1 | 4.5:1 | Pass |  |
+| Hero scene | Link/icon on mid hill | `--color-link` #8F3519 | `--scene-hill-mid` #E2CDB3 | 5.06:1 | 4.5:1 | Pass |  |
+| Hero scene | Control border on mid hill | `--color-control-border` #5E4A3B | `--scene-hill-mid` #E2CDB3 | 5.41:1 | 3:1 | Pass |  |
+| Status | Success text | `--color-success` #2B6B45 | `--color-status-bg` #FFFCF7 | 6.23:1 | 4.5:1 | Pass |  |
+| Status | Warning text | `--color-warning` #85540F | `--color-status-bg` #FFFCF7 | 6.27:1 | 4.5:1 | Pass |  |
+| Status | Error text | `--color-error` #A3342E | `--color-status-bg` #FFFCF7 | 6.64:1 | 4.5:1 | Pass |  |
+| Status | Error text on page | `--color-error` #A3342E | `--color-background` #F7F1E8 | 6.06:1 | 4.5:1 | Pass |  |
+| Decorative | Card accent glow (primary) | `--color-card-accent-primary` #8F3519 | `--color-card-bg` #FFFCF7 | 7.62:1 | 3:1 | Pass |  |
+| Decorative | Card accent glow (secondary) | `--color-card-accent-secondary` #125A62 | `--color-card-bg` #FFFCF7 | 7.70:1 | 3:1 | Pass |  |
+| Decorative | Section rule | `--color-rule-secondary` #8F3519 | `--color-background` #F7F1E8 | 6.95:1 | 3:1 | Pass |  |
+| Decorative | Card border | `--color-card-border` #E2D4C1 | `--color-background` #F7F1E8 | 1.30:1 | — | Info | Decorative only: cards are also separated by fill + shadow; not an essential boundary. |
+| Decorative | Ornament (amber) | `--color-ornament` #E0A12E | `--color-background` #F7F1E8 | 2.01:1 | — | Info | Decorative only (1.4.11 does not apply). Never used for text. |
+| Decorative | Amber decoration as text (NOT USED) | `--color-decorative` #E0A12E | `--color-background` #F7F1E8 | 2.01:1 | 4.5:1 | Fail (unused) | Reference only: shows why the decorative amber is never used for text in the light theme. |
+
+## Old Sana'a — Dark theme
+
+| Group | Pairing | Foreground | Background | Ratio | Required | Result | Notes |
+|---|---|---|---|---|---|---|---|
+| Glass light | Text on card under glass light (worst case) | `--color-text-brand` #F08A5D | `--color-card-bg` + 14% `--glass-amber` #463622 | 4.69:1 | 4.5:1 | Pass | Worst of 8 light colours × 7 text colours. |
+| Glass light | Text on alt card under glass light (worst case) | `--color-label-accent` #6CC6C9 | `--color-card-bg-alt` + 14% `--color-card-accent-secondary` #3D3E38 | 5.43:1 | 4.5:1 | Pass | Muted cards: only the About note (accent title, body text); it glows in the secondary accent. |
+| Text | Primary text | `--color-text-primary` #F7EEE4 | `--color-background` #1C1410 | 15.82:1 | 4.5:1 | Pass |  |
+| Text | Primary text on card | `--color-text-primary` #F7EEE4 | `--color-surface` #2A1F19 | 13.99:1 | 4.5:1 | Pass |  |
+| Text | Primary text on alt surface | `--color-text-primary` #F7EEE4 | `--color-surface-alt` #352820 | 12.40:1 | 4.5:1 | Pass |  |
+| Text | Secondary text | `--color-text-secondary` #D2C0AE | `--color-background` #1C1410 | 10.28:1 | 4.5:1 | Pass |  |
+| Text | Secondary text on card | `--color-text-secondary` #D2C0AE | `--color-surface` #2A1F19 | 9.09:1 | 4.5:1 | Pass |  |
+| Text | Secondary text on alt surface | `--color-text-secondary` #D2C0AE | `--color-surface-alt` #352820 | 8.06:1 | 4.5:1 | Pass |  |
+| Text | Brand heading | `--color-text-brand` #F08A5D | `--color-background` #1C1410 | 7.35:1 | 4.5:1 | Pass |  |
+| Text | Brand heading on card | `--color-text-brand` #F08A5D | `--color-card-bg` #2A1F19 | 6.49:1 | 4.5:1 | Pass |  |
+| Text | Secondary label on page | `--color-label-secondary` #A9BDF5 | `--color-background` #1C1410 | 9.75:1 | 4.5:1 | Pass |  |
+| Text | Secondary label on card | `--color-label-secondary` #A9BDF5 | `--color-card-bg` #2A1F19 | 8.62:1 | 4.5:1 | Pass |  |
+| Text | Secondary label on alt surface | `--color-label-secondary` #A9BDF5 | `--color-card-bg-alt` #352820 | 7.65:1 | 4.5:1 | Pass |  |
+| Text | Accent label on page | `--color-label-accent` #6CC6C9 | `--color-background` #1C1410 | 9.13:1 | 4.5:1 | Pass |  |
+| Text | Accent label on card | `--color-label-accent` #6CC6C9 | `--color-card-bg` #2A1F19 | 8.07:1 | 4.5:1 | Pass |  |
+| Text | Accent label on alt surface | `--color-label-accent` #6CC6C9 | `--color-card-bg-alt` #352820 | 7.15:1 | 4.5:1 | Pass |  |
+| Text | Selected text (::selection) | `--color-selection-text` #FFFFFF | `--color-selection-bg` #8F3519 | 7.80:1 | 4.5:1 | Pass |  |
+| Links | Link on page | `--color-link` #F08A5D | `--color-background` #1C1410 | 7.35:1 | 4.5:1 | Pass |  |
+| Links | Link on card | `--color-link` #F08A5D | `--color-card-bg` #2A1F19 | 6.49:1 | 4.5:1 | Pass |  |
+| Links | Link hover on page | `--color-link-hover` #F5A27E | `--color-background` #1C1410 | 8.95:1 | 4.5:1 | Pass |  |
+| Links | Link hover on card | `--color-link-hover` #F5A27E | `--color-card-bg` #2A1F19 | 7.91:1 | 4.5:1 | Pass |  |
+| Links | Link vs. surrounding body text (card) | `--color-link` #F08A5D | `--color-text-primary` #F7EEE4 | 2.15:1 | — | Info | Not relied on: links in running text are underlined (WCAG 1.4.1). |
+| Navigation | Nav item | `--color-nav-text` #D2C0AE | `--color-header-bg` #1C1410 | 10.28:1 | 4.5:1 | Pass |  |
+| Navigation | Nav item hover | `--color-nav-text-hover` #F08A5D | `--color-header-bg` #1C1410 | 7.35:1 | 4.5:1 | Pass |  |
+| Navigation | Nav item active | `--color-nav-text-active` #F08A5D | `--color-header-bg` #1C1410 | 7.35:1 | 4.5:1 | Pass |  |
+| Navigation | Active indicator bar | `--color-nav-indicator` #F08A5D | `--color-header-bg` #1C1410 | 7.35:1 | 3:1 | Pass |  |
+| Navigation | Drawer link | `--color-text-primary` #F7EEE4 | `--color-drawer-bg` #2A1F19 | 13.99:1 | 4.5:1 | Pass |  |
+| Navigation | Drawer link active/hover | `--color-nav-text-active` #F08A5D | `--color-drawer-bg` #2A1F19 | 6.49:1 | 4.5:1 | Pass |  |
+| Buttons | Primary button text | `--color-button-primary-text` #1C1410 | `--color-button-primary-bg` #F08A5D | 7.35:1 | 4.5:1 | Pass |  |
+| Buttons | Primary button text (hover) | `--color-button-primary-text` #1C1410 | `--color-button-primary-bg-hover` #F5A27E | 8.95:1 | 4.5:1 | Pass |  |
+| Buttons | Primary button vs. page | `--color-button-primary-bg` #F08A5D | `--color-background` #1C1410 | 7.35:1 | 3:1 | Pass |  |
+| Buttons | Accent button text (outline, on card) | `--color-button-accent-text` #6CC6C9 | `--color-card-bg` #2A1F19 | 8.07:1 | 4.5:1 | Pass |  |
+| Buttons | Accent button border vs. card | `--color-button-accent-border` #6CC6C9 | `--color-card-bg` #2A1F19 | 8.07:1 | 3:1 | Pass |  |
+| Buttons | Accent button text (hover, filled) | `--color-button-accent-text-hover` #1C1410 | `--color-button-accent-bg-hover` #6CC6C9 | 9.13:1 | 4.5:1 | Pass |  |
+| Buttons | Accent button text (filled, accent-hover) | `--color-button-text` #1C1410 | `--color-accent-hover` #8FD6D8 | 11.04:1 | 4.5:1 | Pass |  |
+| Controls | Control text | `--color-control-text` #F7EEE4 | `--color-control-bg` #2A1F19 | 13.99:1 | 4.5:1 | Pass |  |
+| Controls | Control text (hover) | `--color-control-text-hover` #F08A5D | `--color-control-bg-hover` #352820 | 5.76:1 | 4.5:1 | Pass |  |
+| Controls | Control border vs. page | `--color-control-border` #D2C0AE | `--color-background` #1C1410 | 10.28:1 | 3:1 | Pass |  |
+| Controls | Control border vs. control fill | `--color-control-border` #D2C0AE | `--color-control-bg` #2A1F19 | 9.09:1 | 3:1 | Pass |  |
+| Controls | Control border (hover) vs. page | `--color-control-border-hover` #F08A5D | `--color-background` #1C1410 | 7.35:1 | 3:1 | Pass |  |
+| Controls | Selected control text | `--color-selected-text` #1C1410 | `--color-selected-bg` #F08A5D | 7.35:1 | 4.5:1 | Pass |  |
+| Controls | Selected control vs. page | `--color-selected-bg` #F08A5D | `--color-background` #1C1410 | 7.35:1 | 3:1 | Pass |  |
+| Controls | Selected control text (hover) | `--color-selected-text` #1C1410 | `--color-selected-bg-hover` #F5A27E | 8.95:1 | 4.5:1 | Pass |  |
+| Controls | Disabled text | `--color-disabled-text` #D2C0AE | `--color-disabled-bg` #352820 | 8.06:1 | 4.5:1 | Pass | Disabled controls are exempt from 1.4.3; kept legible anyway. |
+| Forms | Input text | `--color-input-text` #F7EEE4 | `--color-input-bg` #2A1F19 | 13.99:1 | 4.5:1 | Pass |  |
+| Forms | Placeholder | `--color-input-placeholder` #D2C0AE | `--color-input-bg` #2A1F19 | 9.09:1 | 4.5:1 | Pass |  |
+| Forms | Input border vs. page | `--color-input-border` #D2C0AE | `--color-background` #1C1410 | 10.28:1 | 3:1 | Pass |  |
+| Forms | Input border vs. input fill | `--color-input-border` #D2C0AE | `--color-input-bg` #2A1F19 | 9.09:1 | 3:1 | Pass |  |
+| Forms | Input border (focus) | `--color-input-border-focus` #F5C15C | `--color-input-bg` #2A1F19 | 9.68:1 | 3:1 | Pass |  |
+| Focus | Focus ring vs. page | `--color-focus-ring` #F5C15C | `--color-background` #1C1410 | 10.95:1 | 3:1 | Pass |  |
+| Focus | Focus ring vs. card | `--color-focus-ring` #F5C15C | `--color-card-bg` #2A1F19 | 9.68:1 | 3:1 | Pass |  |
+| Focus | Focus ring vs. alt surface | `--color-focus-ring` #F5C15C | `--color-surface-alt` #352820 | 8.58:1 | 3:1 | Pass |  |
+| Focus | Focus ring vs. primary button (offset gap) | `--color-focus-ring` #F5C15C | `--color-button-primary-bg` #F08A5D | 1.49:1 | — | Info | Ring is drawn with a 3px offset, so it sits on the page colour, not the button. |
+| Code editor | Code text | `--color-code-text` #F7EEE4 | `--color-code-bg` #1F1612 | 15.49:1 | 4.5:1 | Pass |  |
+| Code editor | Keyword | `--color-code-keyword` #F59A6E | `--color-code-bg` #1F1612 | 8.23:1 | 4.5:1 | Pass |  |
+| Code editor | String | `--color-code-string` #7FD0D2 | `--color-code-bg` #1F1612 | 10.03:1 | 4.5:1 | Pass |  |
+| Code editor | Comment | `--color-code-comment` #BCAC99 | `--color-code-bg` #1F1612 | 8.04:1 | 4.5:1 | Pass |  |
+| Code editor | File name | `--color-code-comment` #BCAC99 | `--color-code-bar` #2B1F19 | 7.24:1 | 4.5:1 | Pass |  |
+| Assistant | Visitor message | `--color-chat-visitor-text` #1C1410 | `--color-chat-visitor-bg` #F08A5D | 7.35:1 | 4.5:1 | Pass |  |
+| Assistant | Assistant message | `--color-chat-assistant-text` #F7EEE4 | `--color-chat-assistant-bg` #352820 | 12.40:1 | 4.5:1 | Pass |  |
+| Assistant | Muted text in panel | `--color-text-muted` #D2C0AE | `--color-chat-panel-bg` #2A1F19 | 9.09:1 | 4.5:1 | Pass |  |
+| Assistant | Link in assistant message | `--color-link` #F08A5D | `--color-chat-assistant-bg` #352820 | 5.76:1 | 4.5:1 | Pass |  |
+| Assistant | Launcher vs. page | `--color-button-primary-bg` #F08A5D | `--color-background` #1C1410 | 7.35:1 | 3:1 | Pass |  |
+| Assistant | Launcher icon | `--color-button-primary-text` #1C1410 | `--color-button-primary-bg` #F08A5D | 7.35:1 | 3:1 | Pass |  |
+| Assistant | Panel edge vs. page | `--color-card-border` #4A382C | `--color-background` #1C1410 | 1.64:1 | — | Info | Decorative: the panel is also separated by its shadow and fill. |
+| Highlight | Highlight pill text | `--color-highlight-text` #1C1410 | `--color-highlight-bg` #F5C15C | 10.95:1 | 4.5:1 | Pass |  |
+| Highlight | Highlight pill text (hover) | `--color-highlight-text` #1C1410 | `--color-highlight-bg-hover` #F8D184 | 12.49:1 | 4.5:1 | Pass |  |
+| Hero scene | Name on sky | `--color-text-heading` #F7EEE4 | `--scene-sky-top` #1C1410 | 15.82:1 | 4.5:1 | Pass |  |
+| Hero scene | Body text on sky | `--color-text-primary` #F7EEE4 | `--scene-sky-top` #1C1410 | 15.82:1 | 4.5:1 | Pass |  |
+| Hero scene | Muted text on sky | `--color-text-muted` #D2C0AE | `--scene-sky-top` #1C1410 | 10.28:1 | 4.5:1 | Pass |  |
+| Hero scene | Role (brand) on sky | `--color-text-brand` #F08A5D | `--scene-sky-top` #1C1410 | 7.35:1 | 4.5:1 | Pass |  |
+| Hero scene | Body text on mid sky | `--color-text-primary` #F7EEE4 | `--scene-sky-mid` #3A231A | 12.75:1 | 4.5:1 | Pass |  |
+| Hero scene | Muted text on mid sky | `--color-text-muted` #D2C0AE | `--scene-sky-mid` #3A231A | 8.29:1 | 4.5:1 | Pass |  |
+| Hero scene | Role (brand) on mid sky | `--color-text-brand` #F08A5D | `--scene-sky-mid` #3A231A | 5.92:1 | 4.5:1 | Pass |  |
+| Hero scene | Body text on far hill | `--color-text-primary` #F7EEE4 | `--scene-hill-far` #33241C | 12.98:1 | 4.5:1 | Pass |  |
+| Hero scene | Muted text on far hill | `--color-text-muted` #D2C0AE | `--scene-hill-far` #33241C | 8.43:1 | 4.5:1 | Pass |  |
+| Hero scene | Muted text on mid hill | `--color-text-muted` #D2C0AE | `--scene-hill-mid` #281C16 | 9.38:1 | 4.5:1 | Pass |  |
+| Hero scene | Link/icon on far hill | `--color-link` #F08A5D | `--scene-hill-far` #33241C | 6.03:1 | 4.5:1 | Pass |  |
+| Hero scene | Link/icon on mid hill | `--color-link` #F08A5D | `--scene-hill-mid` #281C16 | 6.70:1 | 4.5:1 | Pass |  |
+| Hero scene | Control border on mid hill | `--color-control-border` #D2C0AE | `--scene-hill-mid` #281C16 | 9.38:1 | 3:1 | Pass |  |
+| Status | Success text | `--color-success` #8ED6A8 | `--color-status-bg` #2A1F19 | 9.43:1 | 4.5:1 | Pass |  |
+| Status | Warning text | `--color-warning` #F5C15C | `--color-status-bg` #2A1F19 | 9.68:1 | 4.5:1 | Pass |  |
+| Status | Error text | `--color-error` #FF9A8C | `--color-status-bg` #2A1F19 | 7.84:1 | 4.5:1 | Pass |  |
+| Status | Error text on page | `--color-error` #FF9A8C | `--color-background` #1C1410 | 8.86:1 | 4.5:1 | Pass |  |
+| Decorative | Card accent glow (primary) | `--color-card-accent-primary` #F08A5D | `--color-card-bg` #2A1F19 | 6.49:1 | 3:1 | Pass |  |
+| Decorative | Card accent glow (secondary) | `--color-card-accent-secondary` #6CC6C9 | `--color-card-bg` #2A1F19 | 8.07:1 | 3:1 | Pass |  |
+| Decorative | Section rule | `--color-rule-secondary` #F08A5D | `--color-background` #1C1410 | 7.35:1 | 3:1 | Pass |  |
+| Decorative | Card border | `--color-card-border` #4A382C | `--color-background` #1C1410 | 1.64:1 | — | Info | Decorative only: cards are also separated by fill + shadow; not an essential boundary. |
+| Decorative | Ornament (amber) | `--color-ornament` #F5C15C | `--color-background` #1C1410 | 10.95:1 | — | Info | Decorative only (1.4.11 does not apply). Never used for text. |
+| Decorative | Amber decoration as text (NOT USED) | `--color-decorative` #F5C15C | `--color-background` #1C1410 | 10.95:1 | 4.5:1 | Pass | Reference only: shows why the decorative amber is never used for text in the light theme. |
+
+## Qamariya — Light theme
+
+| Group | Pairing | Foreground | Background | Ratio | Required | Result | Notes |
+|---|---|---|---|---|---|---|---|
+| Glass light | Text on card under glass light (worst case) | `--color-label-accent` #1D6643 | `--color-card-bg` + 14% `--color-card-accent-primary` #F2E0E3 | 5.45:1 | 4.5:1 | Pass | Worst of 8 light colours × 7 text colours. |
+| Glass light | Text on alt card under glass light (worst case) | `--color-label-accent` #1D6643 | `--color-card-bg-alt` + 14% `--color-card-accent-secondary` #D3D9CD | 4.80:1 | 4.5:1 | Pass | Muted cards: only the About note (accent title, body text); it glows in the secondary accent. |
+| Glass light | Hero text on sky-top under a light beam (worst case) | `--color-label-accent` #1D6643 | `--scene-sky-top` + 14% `--glass-ruby` #EED6CC | 4.99:1 | 4.5:1 | Pass | Worst of 5 light colours × 7 text colours. |
+| Glass light | Hero text on sky-mid under a light beam (worst case) | `--color-label-accent` #1D6643 | `--scene-sky-mid` + 14% `--glass-ruby` #E8CEC0 | 4.62:1 | 4.5:1 | Pass | Worst of 5 light colours × 7 text colours. |
+| Glass light | Hero text on hill-mid under a light beam (worst case) | `--color-label-accent` #1D6643 | `--scene-hill-mid` + 14% `--glass-ruby` #E8CEC0 | 4.62:1 | 4.5:1 | Pass | Worst of 5 light colours × 7 text colours. |
 | Text | Primary text | `--color-text-primary` #221C18 | `--color-background` #FBF8F3 | 15.89:1 | 4.5:1 | Pass |  |
 | Text | Primary text on card | `--color-text-primary` #221C18 | `--color-surface` #FFFFFF | 16.84:1 | 4.5:1 | Pass |  |
 | Text | Primary text on alt surface | `--color-text-primary` #221C18 | `--color-surface-alt` #F1ECE3 | 14.31:1 | 4.5:1 | Pass |  |
@@ -105,10 +300,15 @@ non-text UI (1.4.11). Rows marked "—" are informational
 | Decorative | Ornament (amber) | `--color-ornament` #E0A12E | `--color-background` #FBF8F3 | 2.13:1 | — | Info | Decorative only (1.4.11 does not apply). Never used for text. |
 | Decorative | Amber decoration as text (NOT USED) | `--color-decorative` #E0A12E | `--color-background` #FBF8F3 | 2.13:1 | 4.5:1 | Fail (unused) | Reference only: shows why the decorative amber is never used for text in the light theme. |
 
-## Dark theme
+## Qamariya — Dark theme
 
 | Group | Pairing | Foreground | Background | Ratio | Required | Result | Notes |
 |---|---|---|---|---|---|---|---|
+| Glass light | Text on card under glass light (worst case) | `--color-text-brand` #FF8A95 | `--color-card-bg` + 14% `--glass-amber` #3E3228 | 5.51:1 | 4.5:1 | Pass | Worst of 8 light colours × 7 text colours. |
+| Glass light | Text on alt card under glass light (worst case) | `--color-label-accent` #79D6A6 | `--color-card-bg-alt` + 14% `--color-card-accent-secondary` #353C3B | 6.44:1 | 4.5:1 | Pass | Muted cards: only the About note (accent title, body text); it glows in the secondary accent. |
+| Glass light | Hero text on sky-top under a light beam (worst case) | `--color-text-brand` #FF8A95 | `--scene-sky-top` + 14% `--glass-amber` #342A1E | 6.23:1 | 4.5:1 | Pass | Worst of 5 light colours × 7 text colours. |
+| Glass light | Hero text on sky-mid under a light beam (worst case) | `--color-text-brand` #FF8A95 | `--scene-sky-mid` + 14% `--glass-amber` #3A2F25 | 5.78:1 | 4.5:1 | Pass | Worst of 5 light colours × 7 text colours. |
+| Glass light | Hero text on hill-mid under a light beam (worst case) | `--color-text-brand` #FF8A95 | `--scene-hill-mid` + 14% `--glass-amber` #3A2F25 | 5.78:1 | 4.5:1 | Pass | Worst of 5 light colours × 7 text colours. |
 | Text | Primary text | `--color-text-primary` #F6F1EC | `--color-background` #141114 | 16.71:1 | 4.5:1 | Pass |  |
 | Text | Primary text on card | `--color-text-primary` #F6F1EC | `--color-surface` #201B20 | 15.10:1 | 4.5:1 | Pass |  |
 | Text | Primary text on alt surface | `--color-text-primary` #F6F1EC | `--color-surface-alt` #2A232A | 13.64:1 | 4.5:1 | Pass |  |
@@ -202,8 +402,8 @@ non-text UI (1.4.11). Rows marked "—" are informational
 
 | Calculated | Resolution |
 |---|---|
-| Border on background: light 1.27:1, dark 1.54:1 (< 3:1) | The brand border is used only for decorative card edges and dividers. Essential control and input boundaries use `--color-control-border` (secondary text colour). |
-| Lamp amber on light background 2.13:1 | Amber is decoration only (ornaments, light pools), never text. As a button fill it carries dark ink (`--color-highlight-text`). |
+| Border on background: Old Sana'a light 1.30:1, dark 1.64:1; Qamariya light 1.27:1, dark 1.54:1 (< 3:1) | The brand border is used only for decorative card edges and dividers. Essential control and input boundaries use `--color-control-border` (secondary text colour). |
+| Lamp amber on light background 2.01:1 | Amber is decoration only (ornaments, light pools), never text. As a button fill it carries dark ink (`--color-highlight-text`). |
 | Qamariya glass colours (`--glass-*`) | Decoration only: window panes, ornaments, glows and timeline dots. Never text, never the only way to tell things apart. Text uses the semantic colours above. |
-| Coloured light (hero beams, card spotlight) | The only place glass colour sits behind text, always as a faint tint: hero beams at `--scene-beam-opacity` (14%) over the wall, card light at 14% over the card. Worst case with every glass colour and every text colour, both themes: still above 4.5:1. Beams are hidden on narrow screens, where text spans the whole wall. |
-| Emerald and cobalt as text on light | Deepened variants (`--color-accent`, `--color-secondary`) pass on every light surface, wall and floor; the brighter glass versions are decoration only. |
+| Coloured light (card glow, Qamariya hero beams and card light) | The only place glass colour sits behind text, always as a faint tint: 14% over a card, `--scene-beam-opacity` over the hero wall. Checked above ("Glass light" rows) with every light colour and every text colour. Beams are hidden on narrow screens, where text spans the whole wall. |
+| Teal, emerald and cobalt as text on light | Deepened variants (`--color-accent`, `--color-secondary`) pass on every light surface, sky, hill, wall and floor; the brighter glass versions are decoration only. |

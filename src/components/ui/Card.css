@@ -50,10 +50,10 @@
   );
 }
 
-/* Glass light under the pointer (useCardSpotlight): the resting glow moves
-   to the pointer. Same 14% tint as the resting glow, so text contrast holds;
-   cards without an accent catch amber sunlight. */
-.card.is-spotlit {
+/* Qamariya design — glass light under the pointer (useCardSpotlight): the
+   resting glow moves to the pointer. Same 14% tint as the resting glow, so
+   text contrast holds; cards without an accent catch amber sunlight. */
+[data-design="qamariya"] .card.is-spotlit {
   background-image: radial-gradient(
     circle 260px at var(--spot-x, 50%) var(--spot-y, 50%),
     color-mix(in srgb, var(--card-glow, var(--glass-amber)) 14%, transparent),
