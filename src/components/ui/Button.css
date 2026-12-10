@@ -11,7 +11,7 @@
     transform 0.2s ease;
 }
 
-/* Primary action — Vert Sapin. */
+/* Primary action — terracotta. */
 .button--primary {
   padding: 12px 26px;
   background: var(--color-button-primary-bg);
@@ -28,7 +28,21 @@
   transform: none;
 }
 
-/* Restrained secondary action — Burgundy outline, fills on hover. */
+/* Lamp-amber pill — the one call to action that should glow (hero). */
+.button--highlight {
+  padding: 13px 28px;
+  background: var(--color-highlight-bg);
+  color: var(--color-highlight-text);
+  box-shadow: 0 8px 24px var(--scene-glow);
+}
+
+.button--highlight:hover {
+  background: var(--color-highlight-bg-hover);
+  color: var(--color-highlight-text);
+  transform: translateY(-1px);
+}
+
+/* Restrained secondary action — teal outline, fills on hover. */
 .button--accent-outline {
   padding: 8px 16px;
   border: 1px solid var(--color-button-accent-border);

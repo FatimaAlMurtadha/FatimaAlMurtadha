@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import "./Card.css";
 
-/** Colour of the inline-start edge, following the Sapin & Plum usage rules. */
+/** Colour of the soft corner glow, following the Qamariya palette rules. */
 export type CardAccent = "primary" | "secondary" | "decorative" | "none";
 
 interface CardProps {
@@ -11,6 +11,8 @@ interface CardProps {
   /** "muted" uses the alternate surface, for supporting content. */
   tone?: "default" | "muted";
   className?: string;
+  /** For per-item CSS custom properties (e.g. animation order). */
+  style?: CSSProperties;
   children: ReactNode;
 }
 
@@ -19,6 +21,7 @@ export function Card({
   accent = "none",
   tone = "default",
   className,
+  style,
   children,
 }: CardProps) {
   const classNames = [
@@ -29,5 +32,9 @@ export function Card({
   ]
     .filter(Boolean)
     .join(" ");
-  return <Element className={classNames}>{children}</Element>;
+  return (
+    <Element className={classNames} style={style}>
+      {children}
+    </Element>
+  );
 }

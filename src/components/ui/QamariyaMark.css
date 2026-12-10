@@ -1,0 +1,37 @@
+/* Qamariya fanlight ornament (decorative). Pane colours come from --glass-*. */
+
+.qamariya-mark {
+  display: block;
+  overflow: visible;
+}
+
+.qamariya-mark__frame,
+.qamariya-mark__hub {
+  fill: var(--glass-frame);
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Gypsum tracery between the panes (same thickness at any size). */
+.qamariya-mark__pane {
+  stroke: var(--glass-frame);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.qamariya-mark__sill {
+  fill: var(--color-primary);
+}
+
+/* Qamariya design — "lamps being lit": with .qamariya-lights the panes start
+   dim and light up one after another once .is-lit is added (Section.tsx). */
+[data-design="qamariya"] .qamariya-lights .qamariya-mark__pane {
+  opacity: 0.18;
+  transition: opacity 0.5s ease;
+  transition-delay: calc(var(--pane, 0) * 0.12s);
+}
+
+[data-design="qamariya"] .qamariya-lights.is-lit .qamariya-mark__pane {
+  opacity: 1;
+}

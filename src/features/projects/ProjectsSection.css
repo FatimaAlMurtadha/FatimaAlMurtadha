@@ -5,11 +5,61 @@
   gap: 24px;
 }
 
+/* 3D tilt toward the pointer (variables set by useCardTilt). */
+.project-card {
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease;
+}
+
 .project-card:hover {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* "Key Contributions" / "Technical Focus" — small Plum labels. */
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transform: none;
+  }
+}
+
+/* ---------- Generated cover art (decorative) ---------- */
+
+.project-cover {
+  display: block;
+  width: calc(100% + 52px);
+  height: 120px;
+  margin: -26px -26px 20px;
+}
+
+.project-cover__wall {
+  fill: var(--scene-house);
+}
+
+.project-cover__trim {
+  fill: var(--scene-trim);
+}
+
+.project-cover__window {
+  fill: var(--scene-house-shade);
+}
+
+/* Lit at night, unlit by day (same token as the hero windows). */
+.project-cover__window-lit {
+  fill: var(--glass-amber);
+  opacity: calc(var(--scene-window-glow) * 0.8);
+}
+
+.project-cover__glow {
+  opacity: calc(var(--scene-window-glow) * 0.22);
+}
+
+.project-cover__ground {
+  fill: var(--color-card-bg);
+}
+
+/* "Key Contributions" / "Technical Focus" — small cobalt labels. */
 .project-card__subheading {
   margin-block: 20px 8px;
   font-size: 0.8rem;

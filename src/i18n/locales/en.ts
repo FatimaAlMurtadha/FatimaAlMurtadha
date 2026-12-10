@@ -10,6 +10,7 @@ export const en: Messages = {
     mainNavigation: "Main navigation",
     languageSwitcher: "Language",
     darkTheme: "Dark theme",
+    qamariyaDesign: "Qamariya design",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     menuTitle: "Menu",

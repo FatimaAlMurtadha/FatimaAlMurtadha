@@ -8,21 +8,21 @@
   padding-inline-start: var(--timeline-gutter);
 }
 
-/* Vertical Dusty Rose line — decorative. */
+/* The journey line, in terracotta (draws itself when animations are on). */
 .timeline::before {
   content: "";
   position: absolute;
   inset-block: 8px;
   inset-inline-start: var(--timeline-line-offset);
   width: 2px;
-  background: var(--color-ornament);
+  background: var(--color-card-accent-primary);
 }
 
 .timeline__item {
   position: relative;
 }
 
-/* Plum dot centred on the line. */
+/* Glass-coloured dot centred on the line. */
 .timeline__item::before {
   content: "";
   position: absolute;
@@ -30,12 +30,13 @@
   inset-inline-start: calc(var(--timeline-line-offset) - var(--timeline-gutter) + 1px - 8px);
   width: 16px;
   height: 16px;
-  border: 3px solid var(--color-card-accent-secondary);
+  /* Each stop is a different qamariya glass colour (decorative). */
+  border: 3px solid var(--timeline-glass, var(--color-card-accent-secondary));
   border-radius: 50%;
   background: var(--color-background);
 }
 
-/* Burgundy date label. */
+/* Teal date label. */
 .timeline__period {
   font-size: 0.8rem;
   font-weight: 700;
@@ -72,4 +73,39 @@
   display: inline-block;
   margin-block-start: 10px;
   font-weight: 600;
+}
+
+/* ---------- Journey line animation (only when motion is welcome) ---------- */
+
+.timeline--animate::before {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.8s cubic-bezier(0.6, 0.1, 0.2, 1);
+}
+
+.timeline--animate .timeline__item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+  /* Each stop appears as the line reaches it. */
+  transition-delay: calc(var(--timeline-index, 0) * 0.3s + 0.25s);
+}
+
+.timeline--animate.is-revealed::before {
+  transform: scaleY(1);
+}
+
+.timeline--animate.is-revealed .timeline__item {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .timeline--animate::before,
+  .timeline--animate .timeline__item {
+    opacity: 1;
+    transform: none;
+  }
 }

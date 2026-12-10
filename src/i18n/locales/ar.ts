@@ -10,6 +10,7 @@ export const ar: Messages = {
     mainNavigation: "التنقل الرئيسي",
     languageSwitcher: "اللغة",
     darkTheme: "المظهر الداكن",
+    qamariyaDesign: "تصميم القمرية",
     openMenu: "فتح القائمة",
     closeMenu: "إغلاق القائمة",
     menuTitle: "القائمة",

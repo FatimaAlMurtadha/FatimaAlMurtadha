@@ -1,6 +1,7 @@
 import { SECTION_IDS } from "../../app/sections";
 import { useActiveSection } from "../../hooks/useActiveSection";
 import { useMessages } from "../../i18n/useLanguage";
+import { DesignToggle } from "./DesignToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
 import { SectionNavList } from "./SectionNavList";
@@ -27,6 +28,7 @@ export function SiteHeader({ mainContentId }: { mainContentId: string }) {
           </nav>
           <div className="site-header__controls">
             <LanguageSwitcher />
+            <DesignToggle />
             <ThemeToggle />
             <MobileNav activeSection={activeSection} />
           </div>
@@ -36,7 +38,7 @@ export function SiteHeader({ mainContentId }: { mainContentId: string }) {
   );
 }
 
-/** Decorative logo: outline in the brand colour (currentColor), dot in Burgundy. */
+/** Decorative logo: outline in the brand colour (currentColor), dot in amber. */
 function BrandMark() {
   return (
     <svg

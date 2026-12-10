@@ -37,7 +37,7 @@ BASE_PATH=/FatimaAlMurtadha/ yarn build && BASE_PATH=/FatimaAlMurtadha/ yarn pre
 | Language      | TypeScript, strict (+ `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) |                                                                                                                    |
 | Build         | Vite                                                                            | Base path comes from `BASE_PATH` (set by the deploy workflow)                                                      |
 | UI primitives | Base UI (`@base-ui/react`)                                                      | Dialog (mobile menu), Toggle, ToggleGroup, DirectionProvider                                                       |
-| State         | React context + hooks                                                           | Only two pieces of global state: language and theme                                                                |
+| State         | React context + hooks                                                           | Three pieces of global state: language, theme (light/dark) and design                                              |
 | Styling       | Plain CSS + custom properties                                                   | Tokens in `src/styles/tokens.css`; component CSS next to components                                                |
 | Lint/format   | Biome                                                                           | `biome.json`                                                                                                       |
 | Tests         | Vitest, Testing Library, jsdom                                                  |                                                                                                                    |
@@ -46,13 +46,13 @@ BASE_PATH=/FatimaAlMurtadha/ yarn build && BASE_PATH=/FatimaAlMurtadha/ yarn pre
 ## Directory structure
 
 ```text
-index.html                  Vite entry; inline script applies the theme before first paint
+index.html                  Vite entry; inline script applies theme + design before first paint
 public/files/               Downloadable PDFs/JPGs (stable URLs, served as-is)
 src/
 ├── main.tsx                Entry: global CSS, sets <html lang dir>, mounts <App>
 ├── app/
 │   ├── App.tsx             Page composition (header, sections in order, footer)
-│   ├── AppProviders.tsx    Theme → Language → Base UI direction providers
+│   ├── AppProviders.tsx    Theme → Design → Language → Base UI direction providers
 │   └── sections.ts         Ordered section ids; drives navigation
 ├── components/
 │   ├── layout/             Site chrome: header, nav list, mobile menu, switchers, footer, <Section>
@@ -64,7 +64,7 @@ src/
 │   ├── types.ts            `Messages` — the contract every locale must satisfy
 │   ├── locales/            en.ts (source of truth), sv.ts, ar.ts, index.ts (registry)
 │   ├── LanguageProvider.tsx, LanguageContext.ts, useLanguage.ts
-├── theme/                  Theme names, storage, OS preference, provider + useTheme
+├── theme/                  Theme (light/dark) and design: names, storage, providers, hooks
 ├── hooks/useActiveSection.ts   IntersectionObserver-based nav highlight
 ├── lib/                    preferenceStorage (safe localStorage), publicAssetUrl (base-path URLs)
 ├── styles/                 tokens.css (design tokens), base.css (reset, typography, focus), global.css
@@ -78,8 +78,8 @@ tools/contrast-check.ts     Reads tokens.css and verifies WCAG ratios
 - **Content vs. text vs. UI.** `src/content/` holds ids, URLs, file paths and technology names.
   `src/i18n/locales/` holds every human-readable string, keyed by those ids.
   Feature components only combine the two; they contain no copy.
-- **Language and theme are independent.** Each has its own provider, storage key and
-  `<html>` attribute (`lang`/`dir` vs. `data-theme`); neither imports the other.
+- **Language, theme and design are independent.** Each has its own provider, storage key and
+  `<html>` attribute (`lang`/`dir`, `data-theme`, `data-design`); none imports another.
 - **Colours only in tokens.** Components use semantic tokens (`--color-link`,
   `--color-card-bg`, …), never HEX values or raw brand tokens.
 
@@ -103,7 +103,18 @@ tools/contrast-check.ts     Reads tokens.css and verifies WCAG ratios
   the OS preference, followed live via `useSyncExternalStore`.
 - The inline script in `index.html` applies `data-theme` before CSS paints (no flash). It must use
   the same storage key as `THEME_STORAGE_KEY`; `themeBootstrap.test.ts` enforces that.
-- `tokens.css` layers: brand palette → semantic tokens → typography/shape. Arabic overrides
+- **Designs.** Two designs, each with light and dark: Old Sana'a (`sanaa`, the default) and
+  Qamariya (`qamariya`). `useDesign()` → `{ design, setDesign }`, stored in
+  `localStorage["design"]`, applied as `data-design` on `<html>` (also by the `index.html` script;
+  `themeBootstrap.test.ts` checks both). The header's `DesignToggle` sits next to the theme toggle.
+  - Colours: the base token blocks are Old Sana'a; `[data-design="qamariya"]` blocks override
+    only the values that differ.
+  - Hero: `HeroScene` renders `SanaaScene` (skyline) or `QamariyaScene` (wall and light beams);
+    in Qamariya the portrait sits in `HeroWindow` (arched window, panes light on load).
+  - Qamariya-only motion, scoped in CSS with `[data-design="qamariya"]`: section ornaments light
+    pane by pane on scroll (`QamariyaMark.css`), cards catch light under the pointer (`Card.css`,
+    `useCardSpotlight`).
+- `tokens.css` layers: brand palette → semantic tokens → glass → scene → typography/shape. Arabic overrides
   (`:root:lang(ar)`) remove letter-spacing/uppercase and fake italics and loosen line-height.
 
 ### Mobile menu (`components/layout/MobileNav.tsx`)
@@ -146,11 +157,15 @@ fingerprinted and a missing file fails the build.
 3. If the script needs a different font, add it to the Google Fonts link in `index.html` and to the
    `--font-*` stacks in `tokens.css`.
 
-### Add a theme
+### Add a theme or a design
 
-Add the name to `THEMES` in `src/theme/theme.ts`, add a `[data-theme="<name>"]` token block in
+Theme: add the name to `THEMES` in `src/theme/theme.ts`, add a `[data-theme="<name>"]` token block in
 `tokens.css`, accept the name in the `index.html` inline script, extend `tools/contrast-check.ts`,
 and decide how the toggle should expose it (it is currently a light/dark switch).
+
+Design: add the name to `DESIGNS` in `src/theme/design.ts`, add `[data-design="<name>"]` override
+blocks (light and dark) in `tokens.css`, accept it in the `index.html` script, add it to `DESIGNS`
+in `tools/contrast-check.ts`, and replace the two-way `DesignToggle` with a choice of designs.
 
 ## Deployment
 
@@ -209,7 +224,9 @@ own service interfaces, leaving the portfolio sections untouched.
 
 - Skip link, landmarks, one `h1`, no skipped heading levels (tested).
 - Visible focus ring from tokens; programmatic focus targets (`tabIndex={-1}`) have no ring.
-- Language buttons expose short label + native name; theme toggle is a pressed/not-pressed button.
+- Language buttons expose short label + native name; theme and design toggles are
+  pressed/not-pressed buttons ("Dark theme", "Qamariya design").
 - External links announce "(opens in a new tab)"; repository links include the project name.
 - `prefers-reduced-motion` disables smooth scrolling and transitions.
-- Contrast: see `docs/contrast-report.md` (all required pairings pass in both themes).
+- Contrast: see `docs/contrast-report.md` (all required pairings pass in both designs and both
+  themes, including text under the faint glass light).

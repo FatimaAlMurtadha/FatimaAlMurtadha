@@ -46,6 +46,8 @@ export interface Messages {
     languageSwitcher: string;
     /** Label for the theme toggle; its pressed state means "dark theme on". */
     darkTheme: string;
+    /** Toggle between the Old Sana'a design (off) and the Qamariya design (on). */
+    qamariyaDesign: string;
     openMenu: string;
     closeMenu: string;
     menuTitle: string;
